@@ -10,7 +10,7 @@
 <meta name="author" content="İsmail Koray Açar"><meta name="copyright" content="Copyright 2026 İsmail Koray Açar. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#1a0e55"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GTR">
-<title>gtr_game_v10.2.3</title>
+<title>gtr_game_v10.2.4</title>
 <style>
 :root{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:system-ui,sans-serif;color:#fff}
@@ -2358,7 +2358,7 @@ body.u2n #set,body.u2n #ms,body.u2n #ntf{padding-bottom:calc(env(safe-area-inset
 #pgp{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 98px);width:min(46vw,250px);height:7px;z-index:7;display:none;pointer-events:none;border-radius:5px;background:rgba(0,0,0,.55);overflow:hidden}
 #pgp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23a,#ff2a4a)}
 #ptx{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 108px);z-index:7;display:none;pointer-events:none;font:800 12px/1 system-ui,sans-serif;letter-spacing:.06em;text-shadow:0 1px 4px #000,0 0 8px #000;white-space:nowrap}
-</style></head><body class="ui"><div id="boot" class="gd"><div class="logo gtr" style="position:relative"><small>GRAND</small><b>TRAFFIC</b><span>RACING</span></div><div style="position:relative"><div class="bl"><i></i></div><em id="bootv" style="position:absolute;right:0;top:calc(100% + 8px);font:600 9px/1 system-ui;font-style:normal;letter-spacing:.4px;color:rgba(255,255,255,.55)">v10.2.3</em></div></div>
+</style></head><body class="ui"><div id="boot" class="gd"><div class="logo gtr" style="position:relative"><small>GRAND</small><b>TRAFFIC</b><span>RACING</span></div><div style="position:relative"><div class="bl"><i></i></div><em id="bootv" style="position:absolute;right:0;top:calc(100% + 8px);font:600 9px/1 system-ui;font-style:normal;letter-spacing:.4px;color:rgba(255,255,255,.55)">v10.2.4</em></div></div>
 <canvas id="c"></canvas><div id="vig"></div><canvas id="drp"></canvas><canvas id="blt"></canvas><div id="red"></div><canvas id="crack"></canvas><canvas id="conf"></canvas><div id="win"><div class="wt" id="wtt">KAZANDIN!</div><div class="ws"><span id="wk" style="display:none">10</span><span id="wnc">HİÇ KAZA YAPMADAN</span></div><div class="wc"><i class="cn">$</i> <span id="wbp">+</span><span id="wb">2000</span> <span id="wbl">BONUS</span></div></div><div id="rp"><i></i>REPLAY</div><div id="rrg"></div><div id="rri"><b></b><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 6v12l-8.5-6zM21.5 6v12L13 12z"/></svg></div><div id="rrr"></div>
 <div class="hud" id="tl"><div id="pn"></div><div id="pc"></div><div class="cpill"><i class="cn">$</i><span id="rc">0</span></div><div id="dmgb" style="display:none"><i></i><b></b></div></div>
 <div class="hud" id="sc"><span id="score">0</span><small id="scl"><i class="pi">P</i></small></div><div class="hud" id="lpb"></div>
@@ -3713,7 +3713,7 @@ function applyQ(q,init){Q=q?1:0;try{localStorage.setItem('th_q',Q)}catch(e){}
  ren.toneMapping=(Q&&CTM)?THREE.CustomToneMapping:THREE.ACESFilmicToneMapping;
  ren.domElement.style.filter=Q?(CTM?'none':'saturate(1.5) contrast(1.15)'):'saturate(1.3) contrast(1.08)';
  try{if(Q)scene.environment=mkStudio();else if(typeof TH!=='undefined'&&TH&&skyC[TH.ck||TH.key])scene.environment=skyC[TH.ck||TH.key].env}catch(e){}
- flareM.opacity=Q?.78:.55;tgM.opacity=Q?.62:.45;
+ flareM.opacity=Q?.42:.55;tgM.opacity=Q?.4:.45;
  try{ren.shadowMap.type=Q?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;const ms=Q?2048:1024;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}sun.shadow.normalBias=Q?.035:.05}catch(e){}
  if(!init)scene.traverse(o=>{if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{m.needsUpdate=true;if(m.isMeshStandardMaterial&&(m.envMapIntensity===.38||m.envMapIntensity===.75))m.envMapIntensity=Q?.75:.38})})}
 /* ===== v10.2.3 görüntü işleme: bloom + hız bulanıklığı + vinyet (Kalite modu; ekran görüntüsü üzerinden) ===== */
@@ -3737,13 +3737,13 @@ function fxRender(){ren.render(scene,cam);if(!(Q&&!FX.off&&fxInit()))return;
  const sz=ren.getDrawingBufferSize(FX.v),w=sz.x,h=sz.y;if(w!==FX.w||h!==FX.h)fxSize(w,h);
  ren.copyFramebufferToTexture(FX.p0,FX.tc);
  let kd=0;try{const fl=scene.fog&&scene.fog.color?(.2126*scene.fog.color.r+.7152*scene.fog.color.g+.0722*scene.fog.color.b):.1,x=Math.max(0,Math.min(1,(fl-.015)/.22));kd=x*x*(3-2*x)}catch(e){}
- let u=FX.mBr.uniforms;u.t.value=FX.tc;u.px.value.set(1/w,1/h);u.th.value=.82+.165*kd;fxPass(FX.mBr,FX.r1a);
+ let u=FX.mBr.uniforms;u.t.value=FX.tc;u.px.value.set(1/w,1/h);u.th.value=.9+.085*kd;fxPass(FX.mBr,FX.r1a);
  u=FX.mBl.uniforms;u.t.value=FX.r1a.texture;u.d.value.set(1/FX.r1a.width,0);fxPass(FX.mBl,FX.r1b);u.t.value=FX.r1b.texture;u.d.value.set(0,1/FX.r1a.height);fxPass(FX.mBl,FX.r1a);
  u=FX.mCp.uniforms;u.t.value=FX.r1a.texture;u.px.value.set(.5/FX.r1a.width,.5/FX.r1a.height);fxPass(FX.mCp,FX.r2a);
  u=FX.mBl.uniforms;u.t.value=FX.r2a.texture;u.d.value.set(1/FX.r2a.width,0);fxPass(FX.mBl,FX.r2b);u.t.value=FX.r2b.texture;u.d.value.set(0,1/FX.r2a.height);fxPass(FX.mBl,FX.r2a);
  const sp=st==='race'?Math.max(0,Math.min(1,(P.v/Math.max(curV,30)-.55)/.45))*.06:0;
  if(sp>.004){FX.mSp.uniforms.t.value=FX.tc;FX.mSp.uniforms.sp.value=sp;fxPass(FX.mSp,null)}
- u=FX.mOv.uniforms;u.bs.value=.85-.65*kd;u.tB1.value=FX.r1a.texture;u.tB2.value=FX.r2a.texture;fxPass(FX.mOv,null);ren.setRenderTarget(null);
+ u=FX.mOv.uniforms;u.bs.value=.42-.24*kd;u.tB1.value=FX.r1a.texture;u.tB2.value=FX.r2a.texture;fxPass(FX.mOv,null);ren.setRenderTarget(null);
  if(st==='race'){if(sdt>.034)FX.slow++;else FX.slow=Math.max(0,FX.slow-2);if(FX.slow>240){FX.off=1;fxFree()}}}
 function setSndUI(){$('sdOn').classList.toggle('on',!muted);$('sdOff').classList.toggle('on',muted)}
 $('sdOn').onclick=()=>setMuted(false);$('sdOff').onclick=()=>setMuted(true);
@@ -5600,6 +5600,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.4',n:['Kalite modunda farların önündeki aşırı ışık birikmesi giderildi: bloom ve far parıltısı kısıldı, farlar artık net görünüyor.']},
 {v:'v10.2.3',n:['Grafik: Kalite moduna bloom (far, lamba ve parlak ışıkların etrafında parıltı), hız arttıkça kenarlarda hareket bulanıklığı ve hafif vinyet eklendi. Efektler haritanın aydınlığına göre otomatik ayarlanır.','Güçlü telefonlarda Kalite modu ilk açılışta otomatik seçilir; oyun yavaşlarsa efektleri kendi kapatır. Ayarlardan her zaman değiştirilebilir.','Boyut: lobi videosu yeniden sıkıştırıldı, oyun paketi yaklaşık 7 MB küçüldü.']},
 {v:'v10.2.2',n:['Polis modu yeniden yapıldı ve adı Polisten Kaçış oldu: gerçek polis arabası modeli, yeni hero görseli ve senin siren sesin.','Polisler artık yarışın başında yakalamıyor: yolda (≈380. metre) kenarda bekleyen 2 polis var; yanlarından hızla geçince peşine düşüyorlar.','Gerçek (3D) dikiz aynası: arkandaki polis arabalarını çakarlarıyla görüyorsun.','Yakalanma kuralı: biri önünü keser, diğeri yanaşır; sıkıştırılıp 10 saniye içinde kurtulamazsan yakalanırsın. 3 km boyunca yakalanmazsan kaçmış olursun.']},
 {v:'v10.2.1',n:['Yeni mod: Polis Kovalamacası (Etkinlikler > POLİS). Gece trafikte polis peşinde; dikiz aynasında polis ve çakarları, kenar ışıkları, siren ve mesafe çubuğu. Yakalanırsan yarış biter.','Harita çeşitliliği: çöl ve dağ yollarında elektrik direkleri, gündüz haritalarında rüzgar türbinleri; haritaya göre asfalt tonu farklı (eğim eklenmedi).']},
