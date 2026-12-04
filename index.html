@@ -10,7 +10,7 @@
 <meta name="author" content="İsmail Koray Açar"><meta name="copyright" content="Copyright 2026 İsmail Koray Açar. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#1a0e55"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GTR">
-<title>gtr_game_v10.2.5</title>
+<title>gtr_game_v10.2.6</title>
 <style>
 :root{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:system-ui,sans-serif;color:#fff}
@@ -2440,7 +2440,7 @@ body.u2 #ssn .msr .mp u{background:linear-gradient(90deg,#b06bff,#ffd24a)}
  #ssn .sstr{height:calc(100% - 44px);align-items:stretch}
 }
 
-</style></head><body class="ui"><div id="boot" class="gd"><div class="logo gtr" style="position:relative"><small>GRAND</small><b>TRAFFIC</b><span>RACING</span></div><div style="position:relative"><div class="bl"><i></i></div><em id="bootv" style="position:absolute;right:0;top:calc(100% + 8px);font:600 9px/1 system-ui;font-style:normal;letter-spacing:.4px;color:rgba(255,255,255,.55)">v10.2.5</em></div></div>
+</style></head><body class="ui"><div id="boot" class="gd"><div class="logo gtr" style="position:relative"><small>GRAND</small><b>TRAFFIC</b><span>RACING</span></div><div style="position:relative"><div class="bl"><i></i></div><em id="bootv" style="position:absolute;right:0;top:calc(100% + 8px);font:600 9px/1 system-ui;font-style:normal;letter-spacing:.4px;color:rgba(255,255,255,.55)">v10.2.6</em></div></div>
 <canvas id="c"></canvas><div id="vig"></div><canvas id="drp"></canvas><canvas id="blt"></canvas><div id="red"></div><canvas id="crack"></canvas><canvas id="conf"></canvas><div id="win"><div class="wt" id="wtt">KAZANDIN!</div><div class="ws"><span id="wk" style="display:none">10</span><span id="wnc">HİÇ KAZA YAPMADAN</span></div><div class="wc"><i class="cn">$</i> <span id="wbp">+</span><span id="wb">2000</span> <span id="wbl">BONUS</span></div></div><div id="rp"><i></i>REPLAY</div><div id="rrg"></div><div id="rri"><b></b><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 6v12l-8.5-6zM21.5 6v12L13 12z"/></svg></div><div id="rrr"></div>
 <div class="hud" id="tl"><div id="pn"></div><div id="pc"></div><div class="cpill"><i class="cn">$</i><span id="rc">0</span></div><div id="dmgb" style="display:none"><i></i><b></b></div></div>
 <div class="hud" id="sc"><span id="score">0</span><small id="scl"><i class="pi">P</i></small></div><div class="hud" id="lpb"></div>
@@ -5683,6 +5683,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.6',n:['Sezon ilerlemesi hesabına anında kaydedilir: XP, görevler ve alınan ödüller her değişiklikte buluta yazılır, başka cihazda giriş yapınca aynı ilerleme gelir.']},
 {v:'v10.2.5',n:['Yeni: SEZON sistemi. 4 haftalık sezon, her hafta yeni görevler, 30 seviyelik ödül yolu ve büyük final ödülü. Yarış, galibiyet, yakın geçiş ve mesafe ilerlemesi sezona işler. Sezon bitince ilerleme sıfırlanır, alınmamış ödüller otomatik verilir.','Lobiye Sezon kartı eklendi (kalan süre ve seviye ilerlemesi).']},
 {v:'v10.2.4',n:['Kalite modunda farların önündeki aşırı ışık birikmesi giderildi: bloom ve far parıltısı kısıldı, farlar artık net görünüyor.']},
 {v:'v10.2.3',n:['Grafik: Kalite moduna bloom (far, lamba ve parlak ışıkların etrafında parıltı), hız arttıkça kenarlarda hareket bulanıklığı ve hafif vinyet eklendi. Efektler haritanın aydınlığına göre otomatik ayarlanır.','Güçlü telefonlarda Kalite modu ilk açılışta otomatik seçilir; oyun yavaşlarsa efektleri kendi kapatır. Ayarlardan her zaman değiştirilebilir.','Boyut: lobi videosu yeniden sıkıştırıldı, oyun paketi yaklaşık 7 MB küçüldü.']},
@@ -7474,7 +7475,7 @@ const cur=()=>Math.max(0,Math.floor((Date.now()-EP)/DAY/LEN));
 const wkNow=()=>Math.min(3,Math.floor(((Date.now()-EP)/DAY)%LEN/7));
 const endT=s=>EP+(s+1)*LEN*DAY;
 let SS={s:-1};try{SS=JSON.parse(localStorage.getItem('th_ss'))||SS}catch(e){}
-const sv=()=>{try{localStorage.setItem('th_ss',JSON.stringify(SS))}catch(e){}};
+let ptm=0;const sv=()=>{try{localStorage.setItem('th_ss',JSON.stringify(SS))}catch(e){}try{clearTimeout(ptm);ptm=setTimeout(()=>{try{window.fbPushNow&&window.fbPushNow()}catch(e){}},1200)}catch(e){}};
 const fresh=s=>({s,xp:0,tc:[],cn:{},tcl:[]});
 const lv=()=>Math.min(TIERS,Math.floor(SS.xp/XPT));
 function roll(){const c=cur();if(SS.s===c&&SS.cn)return;
