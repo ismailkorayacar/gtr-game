@@ -10,7 +10,7 @@
 <meta name="author" content="İsmail Koray Açar"><meta name="copyright" content="Copyright 2026 İsmail Koray Açar. All rights reserved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#1a0e55"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GTR">
-<title>gtr_game_v10.2.6</title>
+<title>gtr_game_v10.2.7</title>
 <style>
 :root{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:system-ui,sans-serif;color:#fff}
@@ -2361,8 +2361,8 @@ body.u2n #set,body.u2n #ms,body.u2n #ntf{padding-bottom:calc(env(safe-area-inset
 body.u2 #ssn::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(8,4,26,.72) 0,rgba(8,4,26,.62) 30%,rgba(8,4,26,.84) 100%)}
 body.u2 #ssn>.st{display:none!important}
 body.u2 #ssn>.sh{position:absolute!important;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 62px);height:46px;box-sizing:border-box;padding:2px 14px 0!important;max-width:none!important;width:auto!important;z-index:3;justify-content:center!important}
-body.u2 #ssn>.sh #ssnback{position:absolute;left:14px;top:2px}
-body.u2 #ssn #ssnbal{display:none!important}
+body.u2 #ssn>.sh #ssback{position:absolute;left:14px;top:2px}
+body.u2 #ssn #ssbal{display:none!important}
 body.u2 #ssn .logo.sm{font:italic 900 24px/1 system-ui!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff;filter:none!important;text-shadow:0 0 18px rgba(176,107,255,.9),0 2px 0 rgba(0,0,0,.4)}
 body.u2 #ssn>div:not(.sh){position:absolute!important;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 118px);bottom:calc(env(safe-area-inset-bottom,0px) + 78px);width:auto!important;flex:none!important;overflow-y:auto!important;overflow-x:hidden;touch-action:pan-y;padding:0 0 8px;z-index:2}
 body.u2 #ssn .sbx{width:calc(100% - 28px)!important;max-width:620px!important;margin:0 auto 12px!important;padding:14px!important;box-sizing:border-box}
@@ -2421,16 +2421,24 @@ body.u2 #ssn .msr .mp u{background:linear-gradient(90deg,#b06bff,#ffd24a)}
 #ssn .stc.ms5 .tv svg{width:42px;height:42px}
 #ssn .stc.fin{flex-basis:132px;border:2px solid #ffd24a;box-shadow:0 0 18px rgba(255,179,0,.55);background:#150a3c center/cover no-repeat}
 #ssn .stc.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,3,26,.25),rgba(6,3,26,.9))}
+#ssn #ssback{display:flex!important;align-items:center;justify-content:center;padding:0!important;line-height:0}
+#ssn #ssback svg{display:block;margin:0}
+#ssn .stc{padding-top:14px}
+#ssn .stc .tn{margin-top:2px}
+#ssn .ssh3{font:700 11px/1.2 system-ui;color:#bda6f0;margin:-6px 0 10px}
 #ssb{display:none;position:absolute;z-index:4;box-sizing:border-box;border-radius:12px;border:2px solid #b06bff;background:#150a3c center/cover no-repeat;overflow:hidden;color:#fff;text-align:left;cursor:pointer;padding:0;margin:0;-webkit-tap-highlight-color:transparent;box-shadow:0 0 14px rgba(130,60,255,.55),0 6px 14px rgba(0,0,0,.45)}
-#ssb::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,4,26,.85) 0,rgba(8,4,26,.2) 80%)}
+#ssb::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,4,26,.7) 0,rgba(8,4,26,.1) 70%),linear-gradient(180deg,rgba(6,3,26,0) 40%,rgba(6,3,26,.88) 100%)}
 #ssb:active{transform:scale(.98)}
 #ssb>*{position:absolute;z-index:1}
-#ssb .a{left:10px;top:7px;font:italic 900 10px/1 system-ui;letter-spacing:.8px;color:#3a2200;background:linear-gradient(180deg,#fff27a,#ffb300);padding:3px 7px;border-radius:5px}
-#ssb .b{left:10px;top:24px;font:italic 900 15px/1 system-ui;text-shadow:0 0 12px rgba(176,107,255,.95),0 2px 4px #000;white-space:nowrap}
-#ssb .c{left:10px;right:76px;bottom:8px;height:7px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
-#ssb .c u{display:block;height:100%;background:linear-gradient(90deg,#b06bff,#ffd24a)}
-#ssb .d{right:10px;top:8px;font:800 11px/1 system-ui;color:#ffe9a8;text-shadow:0 1px 4px #000}
-#ssb .e{right:10px;bottom:5px;font:italic 900 13px/1 system-ui;text-shadow:0 1px 4px #000}
+#ssb .a{left:9px;top:8px;font:italic 900 12px/1 system-ui;letter-spacing:.8px;color:#3a2200;background:linear-gradient(180deg,#fff27a,#ffb300);padding:3px 10px 3px 9px;border-radius:6px}
+#ssb .b{left:11px;bottom:24px;font:italic 900 clamp(14px,4vw,21px)/1 'Arial Black',Impact,system-ui;text-shadow:0 0 12px rgba(176,107,255,.95),0 2px 5px #000;white-space:nowrap}
+#ssb .d{left:11px;bottom:8px;font:800 11px/1 system-ui;color:#ffe9a8;text-shadow:0 1px 4px #000}
+#ssb .rg{right:10px;top:50%;transform:translateY(-50%);width:62px;height:62px;display:flex;align-items:center;justify-content:center;flex-direction:column;font:italic 900 22px/1 system-ui;text-shadow:0 1px 4px #000;filter:drop-shadow(0 0 8px rgba(176,107,255,.7))}
+#ssb .rg small{font:800 8px/1 system-ui;letter-spacing:.8px;color:#ffe9a8;margin-bottom:2px}
+#ssb .rg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#ssb .rg circle{fill:rgba(8,4,26,.6);stroke-width:6}
+#ssb .rg .t{stroke:rgba(255,255,255,.2)}
+#ssb .rg .f{fill:none;stroke:url(#ssg);stroke-linecap:round;transition:stroke-dasharray .6s}
 #ssb .ltd{display:none;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#ff2b4a;border:2px solid #fff;box-shadow:0 0 8px #ff2b4a}
 #ssb.dot .ltd{display:block}
 @media (orientation:landscape){
@@ -2440,7 +2448,7 @@ body.u2 #ssn .msr .mp u{background:linear-gradient(90deg,#b06bff,#ffd24a)}
  #ssn .sstr{height:calc(100% - 44px);align-items:stretch}
 }
 
-</style></head><body class="ui"><div id="boot" class="gd"><div class="logo gtr" style="position:relative"><small>GRAND</small><b>TRAFFIC</b><span>RACING</span></div><div style="position:relative"><div class="bl"><i></i></div><em id="bootv" style="position:absolute;right:0;top:calc(100% + 8px);font:600 9px/1 system-ui;font-style:normal;letter-spacing:.4px;color:rgba(255,255,255,.55)">v10.2.6</em></div></div>
+</style></head><body class="ui"><div id="boot" class="gd"><div class="logo gtr" style="position:relative"><small>GRAND</small><b>TRAFFIC</b><span>RACING</span></div><div style="position:relative"><div class="bl"><i></i></div><em id="bootv" style="position:absolute;right:0;top:calc(100% + 8px);font:600 9px/1 system-ui;font-style:normal;letter-spacing:.4px;color:rgba(255,255,255,.55)">v10.2.7</em></div></div>
 <canvas id="c"></canvas><div id="vig"></div><canvas id="drp"></canvas><canvas id="blt"></canvas><div id="red"></div><canvas id="crack"></canvas><canvas id="conf"></canvas><div id="win"><div class="wt" id="wtt">KAZANDIN!</div><div class="ws"><span id="wk" style="display:none">10</span><span id="wnc">HİÇ KAZA YAPMADAN</span></div><div class="wc"><i class="cn">$</i> <span id="wbp">+</span><span id="wb">2000</span> <span id="wbl">BONUS</span></div></div><div id="rp"><i></i>REPLAY</div><div id="rrg"></div><div id="rri"><b></b><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 6v12l-8.5-6zM21.5 6v12L13 12z"/></svg></div><div id="rrr"></div>
 <div class="hud" id="tl"><div id="pn"></div><div id="pc"></div><div class="cpill"><i class="cn">$</i><span id="rc">0</span></div><div id="dmgb" style="display:none"><i></i><b></b></div></div>
 <div class="hud" id="sc"><span id="score">0</span><small id="scl"><i class="pi">P</i></small></div><div class="hud" id="lpb"></div>
@@ -5683,6 +5691,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.7',n:['Sezon: ekran başlığı ve kapat düğmesi düzeltildi, ödül yolu kart başlıkları hizalandı, ödüller 100 / 200 / 300+ altına yükseltildi.','Lobideki Sezon kartı etkinlik kartıyla aynı boyutta; üzerinde seviye (0-30) ilerlemesini gösteren yuvarlak ilerleme halkası var.']},
 {v:'v10.2.6',n:['Sezon ilerlemesi hesabına anında kaydedilir: XP, görevler ve alınan ödüller her değişiklikte buluta yazılır, başka cihazda giriş yapınca aynı ilerleme gelir.']},
 {v:'v10.2.5',n:['Yeni: SEZON sistemi. 4 haftalık sezon, her hafta yeni görevler, 30 seviyelik ödül yolu ve büyük final ödülü. Yarış, galibiyet, yakın geçiş ve mesafe ilerlemesi sezona işler. Sezon bitince ilerleme sıfırlanır, alınmamış ödüller otomatik verilir.','Lobiye Sezon kartı eklendi (kalan süre ve seviye ilerlemesi).']},
 {v:'v10.2.4',n:['Kalite modunda farların önündeki aşırı ışık birikmesi giderildi: bloom ve far parıltısı kısıldı, farlar artık net görünüyor.']},
@@ -7470,7 +7479,7 @@ const WK=[
  [{k:'race',n:8,x:100,t:'8 yarış tamamla'},{k:'combo3',n:5,x:150,t:'5 kez 3\'lü kombo yap'},{k:'nos',n:10,x:200,t:'10 N2O topla'},{k:'pve1',n:1,x:300,t:'Bir PVE yarışını 1. bitir'}],
  [{k:'race',n:12,x:100,t:'12 yarış tamamla'},{k:'km',n:30,x:150,t:'Toplam 30 km yol yap'},{k:'near',n:100,x:200,t:'100 yakın geçiş yap'},{k:'win',n:4,x:300,t:'4 yarış kazan'}],
  [{k:'race',n:15,x:100,t:'15 yarış tamamla'},{k:'upg',n:2,x:150,t:'2 geliştirme yap'},{k:'km',n:50,x:200,t:'Toplam 50 km yol yap'},{k:'win',n:6,x:300,t:'6 yarış kazan'}]];
-const rew=i=>i===TIERS?2500:(i%5===0?250+i*20:50+i*4);
+const rew=i=>{const g=Math.floor((i-1)/5);return i===TIERS?5000:(i%5===0?300+g*200:100+g*50)};
 const cur=()=>Math.max(0,Math.floor((Date.now()-EP)/DAY/LEN));
 const wkNow=()=>Math.min(3,Math.floor(((Date.now()-EP)/DAY)%LEN/7));
 const endT=s=>EP+(s+1)*LEN*DAY;
@@ -7507,7 +7516,7 @@ function render(){roll();const c=cur(),S=SN[c%SN.length],w=wkNow(),L=lv();
   r.querySelector('button').onclick=()=>{if(!ok||cl)return;SS.tc.push(id);xp(t.x);sfx('coin');render()};l.appendChild(r)});
  const T=$$('ssc'),cl=claimable()-WK[w].filter((t,i)=>(SS.cn[w+t.k]||0)>=t.n&&!SS.tc.includes(w+'.'+i)).length;
  let g=0;for(let i=1;i<=L;i++)if(!SS.tcl.includes(i))g+=rew(i);
- let t='<div class="ssh2"><h4>ÖDÜL YOLU</h4>'+(g>0?'<button id="ssall" class="btn p" type="button">TÜMÜNÜ TOPLA · '+COIN+g+'</button>':'')+'</div><div class="sstr" id="sstr">';
+ let t='<div class="ssh2"><h4>ÖDÜL YOLU</h4>'+(g>0?'<button id="ssall" class="btn p" type="button">TÜMÜNÜ TOPLA · '+COIN+g+'</button>':'')+'</div><div class="ssh3">Tüm modlardaki yarışlar ve görevler XP kazandırır.</div><div class="sstr" id="sstr">';
  for(let i=1;i<=TIERS;i++){const ok=i<=L,cl=SS.tcl.includes(i),fin=i===TIERS,m5=i%5===0;
   t+='<div class="stc'+(fin?' fin':'')+(m5?' ms5':'')+(ok&&!cl?' ok':'')+(cl?' cl':'')+(i===L+1?' cur':'')+'" data-i="'+i+'"'+(fin?' style="background-image:url(\''+hero('lb')+'\')"':'')+'><span class="tn">SEVİYE '+i+'</span><div class="tv">'+(m5?GIFT:COIN)+(fin?'BÜYÜK ÖDÜL<br>':'')+rew(i)+'</div><span class="ts">'+(cl?'✓ ALINDI':ok?'AL':'🔒 '+(i*XPT-SS.xp)+' XP')+'</span></div>'}
  t+='</div>';const o=$$('sstr'),sl=o?o.scrollLeft:-1;T.innerHTML=t;const n=$$('sstr');
@@ -7515,14 +7524,15 @@ function render(){roll();const c=cur(),S=SN[c%SN.length],w=wkNow(),L=lv();
  const b=$$('ssall');if(b)b.onclick=()=>{let g=0;for(let i=1;i<=lv();i++)if(!SS.tcl.includes(i)){SS.tcl.push(i);g+=rew(i)}coins+=g;saveAcct();sv();sfx('coin');render();dotU()};
  if(sl>=0)n.scrollLeft=sl;else{const e=n.querySelector('.stc.ok')||n.querySelector('.stc.cur')||n.querySelector('.stc');if(e)n.scrollLeft=Math.max(0,e.offsetLeft-n.offsetLeft-12)}}
 const B=document.createElement('button');B.id='ssb';B.type='button';ov.appendChild(B);
-B.innerHTML='<span class="a"></span><span class="b"></span><span class="d"></span><span class="c"><u></u></span><span class="e"></span><i class="ltd"></i>';
+B.innerHTML='<span class="a"></span><span class="b"></span><span class="d"></span><div class="rg"><svg viewBox="0 0 64 64"><defs><linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06bff"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs><circle class="t" cx="32" cy="32" r="26"/><circle class="f" cx="32" cy="32" r="26" stroke-dasharray="0 164"/></svg><small>SEVİYE</small><span class="lv"></span></div><i class="ltd"></i>';
 const q=s=>B.querySelector(s);let bk='';
 function dotU(){try{B.classList.toggle('dot',claimable()>0)}catch(e){}}
 function ban(){try{roll();const c=cur(),S=SN[c%SN.length],L=lv(),u=hero(S.h);if(bk!==u){bk=u;B.style.backgroundImage='url("'+u+'")'}
- q('.a').textContent='SEZON '+(c+1);q('.b').textContent=S.n;q('.d').textContent='◷ '+left(endT(c)-Date.now());q('.c u').style.width=(L>=TIERS?100:SS.xp%XPT)+'%';q('.e').textContent='SV '+L+'/'+TIERS;dotU();
+ q('.a').textContent='SEZON '+(c+1);q('.b').textContent=S.n;q('.d').textContent='◷ '+left(endT(c)-Date.now());q('.lv').textContent=L;q('.f').setAttribute('stroke-dasharray',(Math.min(1,SS.xp/(TIERS*XPT))*163.4).toFixed(1)+' 164');dotU();
  const t=$$('lbt');if(!t||getComputedStyle(t).display==='none'||ov.style.display==='none'){B.style.display='none';return}
- const r=t.getBoundingClientRect(),o=ov.getBoundingClientRect(),land=innerWidth>innerHeight,h=land?56:62;
- B.style.display='block';B.style.left=(r.left-o.left)+'px';B.style.width=r.width+'px';B.style.height=h+'px';B.style.top=(r.top-o.top-h-8)+'px'}catch(e){}}
+ const e=t.querySelector('.lt.ev');if(!e){B.style.display='none';return}
+ const r=e.getBoundingClientRect(),o=ov.getBoundingClientRect();if(r.height<20){B.style.display='none';return}
+ B.style.display='block';B.style.left=(r.left-o.left)+'px';B.style.width=r.width+'px';B.style.height=r.height+'px';B.style.top=(r.top-o.top-r.height-8)+'px'}catch(e){}}
 B.onclick=()=>{$$('ssn').style.display='flex';document.body.classList.add('ui');render()};
 $$('ssback').onclick=()=>{$$('ssn').style.display='none';dotU()};
 setInterval(ban,500);ban();
