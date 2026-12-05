@@ -2433,10 +2433,14 @@ body.u2 #ssn .msr .mp u{background:linear-gradient(90deg,#b06bff,#ffd24a)}
 #ssb .ltd{display:none;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#ff2b4a;border:2px solid #fff;box-shadow:0 0 8px #ff2b4a}
 #ssb.dot .ltd{display:block}
 #ssb .a{left:9px;top:7px;font:italic 900 11px/1 system-ui;letter-spacing:.8px;color:#3a2200;background:linear-gradient(180deg,#fff27a,#ffb300);padding:3px 8px;border-radius:5px}
-#ssb .b{left:11px;bottom:22px;font:italic 900 clamp(14px,4vw,21px)/1 'Arial Black',Impact,system-ui;text-shadow:0 0 12px rgba(176,107,255,.95),0 2px 5px #000;white-space:nowrap}
-#ssb .pc{right:10px;bottom:20px;font:italic 900 19px/1 system-ui;color:#ffe066;text-shadow:0 1px 4px #000}
-#ssb .bar{left:10px;right:10px;bottom:8px;height:8px;border-radius:5px;background:rgba(255,255,255,.2);overflow:hidden;border:1px solid rgba(176,107,255,.55)}
-#ssb .bar u{display:block;height:100%;background:linear-gradient(90deg,#b06bff,#ffd24a);box-shadow:0 0 8px rgba(255,210,74,.6)}
+#ssb .tm{left:10px;bottom:9px;font:800 11px/1 system-ui;color:#ffe9a8;text-shadow:0 1px 4px #000}
+#ssb .rg{right:10px;top:50%;margin-top:-34px;width:68px;height:68px;display:flex;align-items:center;justify-content:center;font:italic 900 19px/1 system-ui;color:#fff;text-shadow:0 1px 4px #000;filter:drop-shadow(0 0 8px rgba(176,107,255,.7))}
+#ssb .rg svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#ssb .rg circle{fill:rgba(8,4,26,.62);stroke-width:7}
+#ssb .rg .t{stroke:rgba(255,255,255,.2)}
+#ssb .rg .f{fill:none;stroke:url(#ssg);stroke-linecap:round}
+#ssb .rg span{position:relative}
+@media (orientation:landscape){#lbt #ssb .rg{width:62px;height:62px;margin-top:-31px;font-size:17px}#lbt #ssb .tm{font-size:10px;left:9px;bottom:7px}}
 /* ===== v10.2.8 lobi: sezon sağ üstte, günlük görevler hero kartı, market kalktı ===== */
 #lbt .lt.mkt{display:none!important}
 @media (orientation:portrait){#lbt .lt.dly .lti{display:none!important}}
@@ -5700,6 +5704,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.9',n:['Lobi: Sezon kartında yüzde ilerlemesi yuvarlak halka olarak gösteriliyor, karttaki sezon adı kaldırıldı, kalan süre eklendi.']},
 {v:'v10.2.8',n:['Lobi: Sezon kartı sağ üste alındı ve seviye yerine yüzde ilerleme çubuğu gösteriyor.','Lobi: Market kartı kaldırıldı (market alt menüde); Günlük Görevler kartı kendi hero görseliyle onun yerine geldi.']},
 {v:'v10.2.7',n:['Sezon: ekran başlığı ve kapat düğmesi düzeltildi, ödül yolu kart başlıkları hizalandı, ödüller 100 / 200 / 300+ altına yükseltildi.','Lobideki Sezon kartı etkinlik kartıyla aynı boyutta; üzerinde seviye (0-30) ilerlemesini gösteren yuvarlak ilerleme halkası var.']},
 {v:'v10.2.6',n:['Sezon ilerlemesi hesabına anında kaydedilir: XP, görevler ve alınan ödüller her değişiklikte buluta yazılır, başka cihazda giriş yapınca aynı ilerleme gelir.']},
@@ -7534,11 +7539,11 @@ function render(){roll();const c=cur(),S=SN[c%SN.length],w=wkNow(),L=lv();
  const b=$$('ssall');if(b)b.onclick=()=>{let g=0;for(let i=1;i<=lv();i++)if(!SS.tcl.includes(i)){SS.tcl.push(i);g+=rew(i)}coins+=g;saveAcct();sv();sfx('coin');render();dotU()};
  if(sl>=0)n.scrollLeft=sl;else{const e=n.querySelector('.stc.ok')||n.querySelector('.stc.cur')||n.querySelector('.stc');if(e)n.scrollLeft=Math.max(0,e.offsetLeft-n.offsetLeft-12)}}
 const B=document.createElement('button');B.id='ssb';B.type='button';ov.appendChild(B);
-B.innerHTML='<span class="a"></span><span class="b"></span><span class="pc"></span><div class="bar"><u></u></div><i class="ltd"></i>';
+B.innerHTML='<span class="a"></span><span class="tm"></span><div class="rg"><svg viewBox="0 0 64 64"><defs><linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06bff"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs><circle class="t" cx="32" cy="32" r="26"/><circle class="f" cx="32" cy="32" r="26" stroke-dasharray="0 164"/></svg><span class="pv"></span></div><i class="ltd"></i>';
 const q=s=>B.querySelector(s);let bk='';
 function dotU(){try{B.classList.toggle('dot',claimable()>0)}catch(e){}}
 function ban(){try{roll();const c=cur(),S=SN[c%SN.length],u=hero(S.h),pc=Math.min(100,Math.floor(SS.xp/(TIERS*XPT)*100));if(bk!==u){bk=u;B.style.backgroundImage='url("'+u+'")'}
- q('.a').textContent='SEZON '+(c+1);q('.b').textContent=S.n;q('.pc').textContent='%'+pc;q('.bar u').style.width=pc+'%';dotU();
+ q('.a').textContent='SEZON '+(c+1);q('.tm').textContent='◷ '+left(endT(c)-Date.now());q('.pv').textContent='%'+pc;q('.f').setAttribute('stroke-dasharray',(pc*1.634).toFixed(1)+' 164');dotU();
  const t=$$('lbt');if(!t||getComputedStyle(t).display==='none'||ov.style.display==='none'){B.style.display='none';return}
  if(innerWidth>innerHeight){if(B.parentNode!==t)t.appendChild(B);['left','top','width','height','display'].forEach(k=>B.style[k]='');return}
  if(B.parentNode!==ov)ov.appendChild(B);
