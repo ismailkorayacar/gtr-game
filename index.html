@@ -3420,7 +3420,7 @@ function v7_lvMark(){wuMark()}
 
 // ---------- v8: seviye temaları ----------
 const DAYSK=[[0,'#1a55b0'],[.3,'#4a93e0'],[.48,'#a4cdf2'],[.56,'#e6f0f9'],[1,'#a3b3a2']];
-const HDX=[11,13,14,16,17,18,19],HDK=L=>HDX.indexOf(L)<0; /* v9.56: gerçek ağaç + arazi dağları; tünel(11,16), ralli(13,14), festival(17) hariç */
+const HDX=[11,13,14,16,17,18,19],HDK=L=>HDX.indexOf(L)<0&&!(L>=21&&L<=30); /* v9.56: gerçek ağaç + arazi dağları; tünel(11,16), ralli(13,14), festival(17) hariç */
 const THS=[null,
  {n:'Gündüz',key:'day',sk:DAYSK,cn:40,cc:'255,255,255',sun:[1400,260,150,'#fff6cf'],fog:[0xcfe0ee,110,640],sc:0xffeed0,si:2.5,so:[30,45,19],hm:[0xc4dcff,0x5a6a40,.62],exp:.95,cu:[28,6,.0042,.009,1],ch:[]},
  {n:'Gündüz · virajlı yol',key:'day',sk:DAYSK,cn:40,cc:'255,255,255',sun:[1400,260,150,'#fff6cf'],fog:[0xbcd6ee,150,560],sc:0xfff1d8,si:2.4,so:[30,45,19],hm:[0xbcd8ff,0x5a6a40,.6],exp:.95,cu:[34,14,.0045,.011,1],ch:['Yol daha virajlı']},
@@ -3571,7 +3571,7 @@ function lmBuild(k){const gs=[];const mw=new THREE.MeshStandardMaterial({color:k
  return gs}
 function lmSet(k){LM.on=k||null;for(const q in LM.pool)LM.pool[q].forEach(o=>o.g.visible=false);if(k&&!LM.pool[k])LM.pool[k]=lmBuild(k);if(k)LM.pool[k].forEach(o=>o.g.visible=true)}
 function lmStep(pz,tm){const k=LM.on;if(!k)return;LM.pool[k].forEach(o=>{let d=(pz+130-o.z)%650;if(d<0)d+=650;o.z=pz+130-d;o.g.position.set(o.bx+cx(o.z),(uHs.value?HYf(o.z)-HYf(P.z):0),o.z);o.g.scale.setScalar(o.s);if(o.g.userData.ro)o.g.userData.ro.rotation.z=tm*.7+o.z})}
-function applyTheme(L){L=Math.max(1,Math.min(19,L||1));if(curTh===L)return;curTh=L;const T=THS[L];TH=T;
+function applyTheme(L){L=Math.max(1,Math.min(30,L||1));if(curTh===L)return;curTh=L;const T=THS[L];TH=T;
  for(const k of['a','b','f1','f2','p','c'])CU[k].value=T.cu['a b f1 f2 p c'.split(' ').indexOf(k)]||0;
  if(!skyC[T.ck||T.key])skyC[T.ck||T.key]=mkSky(T);scene.background=skyC[T.ck||T.key].tx;scene.environment=(Q&&studioEnv)?studioEnv:skyC[T.ck||T.key].env;asphaltMat.envMap=skyC[T.ck||T.key].env;asphaltMat.needsUpdate=true;
  scene.fog.color.set(T.fog[0]);scene.fog.near=T.fog[1]*(T.key==='desert'?.8:1);scene.fog.far=T.fog[2]*(T.key==='desert'?.8:1);
@@ -3585,6 +3585,51 @@ function applyTheme(L){L=Math.max(1,Math.min(19,L||1));if(curTh===L)return;curTh
   asphaltMat.bumpScale=(des?1.1:sn?.25:.6)*BSM;v9_conM.color.set(sn?0xe6edf5:0xffffff);
   const tn=T.key==='tunnel';tunG.visible=tn;ROADK.forEach(m=>m.visible=!(((des||fo)&&m.userData.k)||(T.dr&&m.userData.k==='ln')||(sn&&m.userData.k==='wr')));ROADM.forEach(m=>{const w=fo?(T.wn?winMat:rallyMat):asphaltMat;if(m.material!==w)m.material=w});SNR.want=!!(fo&&T.wn);if(SNR.want)snowRoadLoad();snowRoadVis();lamps.forEach(l=>l.visible=!des&&!tn&&!fo);if(fo){LANES.length=0;LANES.push(-1.7,1.7);LIM=3.3}else if(LANES.length!==5){LANES.length=0;LANES.push(-7,-3.5,0,3.5,7);LIM=7.5}(window.ridgeM||[]).forEach(m=>m.visible=!des&&!tn);ground.visible=true;DRT.value=T.dr?1:0;tiles.forEach(t=>t.scale.x=T.dr?1.3:1);grM.color.set(T.dr?0xe4e8ee:0xb8bcc2);grM.roughness=T.dr?.22:.4;try{if(T.tm)tsBuild();if(window.tsG)tsG.visible=!!T.tm;if(window.drCity)drCity.visible=false;if(window.drSg)drSg.visible=!!T.dr}catch(e){}LIM=fo?3.3:T.dr?9.8:7.5;dunes.forEach(h=>h.visible=des);dunesF.forEach(h=>h.visible=des);try{treeS.forEach(g=>{g.im.visible=!des&&!tn&&(!fo||!!T.wn);g.im.count=g.n1})}catch(e){}try{rgF.visible=fo&&!T.wn;rgHills(fo)}catch(e){}uHs.value=fo?1:0;lnM.opacity=sn?.82:1;lnM.transparent=sn}
  hlS.intensity=(T.hl||0)*.75;document.body.classList.toggle('rainfx',T.w==='rain');rainL.visible=T.w==='rain';snowP.visible=T.w==='snow';flashT=0;flashN=4+R()*5}
+/* ===== v10.2.12 MALEZYA kanyon otoyolu (referans: kayalık kanyon, koyu asfalt, sıcak ışık) ===== */
+(function(){
+const mkT=(L,o)=>{THS[20+L]=Object.assign({},THS[L],{ck:'my'+L,my:1,gm:1,lm:null},o)};
+const wd={sk:[[0,'#2c6fc4'],[.3,'#609bd9'],[.48,'#c8d8d2'],[.56,'#f6dcae'],[1,'#d3a972']],cn:22,cc:'255,244,226',sun:[1400,250,150,'#fff0c4'],fog:[0xe6c797,130,600],sc:0xffe2b2,si:2.6,hm:[0xffe4bc,0x8c5c38,.64],exp:.97};
+mkT(1,Object.assign({gc:0xb98250,hc:0xe2aa78,rc:0xd49a68,ac:0xa4a4ac},wd));
+mkT(2,Object.assign({gc:0xb98250,hc:0xe2aa78,rc:0xd49a68,ac:0xa4a4ac},wd));
+mkT(3,{gc:0x75583c,hc:0x9a8672,rc:0x93806e,ac:0xc4c4cc});
+mkT(5,{gc:0x3d2c22,hc:0x4e3d34,rc:0x4a3a30,ac:0xc0c0c8});
+mkT(6,{gc:0xad7650,hc:0xe2a478,rc:0xd49266,ac:0xa4a4ac});
+let M=null;
+function sn(a,b,c){const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-Math.floor(s)}
+function rockGeo(){const g=new THREE.BoxGeometry(1,1,1,5,9,5),p=g.attributes.position,col=new Float32Array(p.count*3);
+ const pal=[[.60,.31,.18],[.76,.45,.26],[.86,.62,.38],[.52,.27,.17],[.80,.55,.33],[.68,.38,.22]];
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const edge=Math.abs(x)>.49||Math.abs(z)>.49,top=y>.49;
+  const n1=sn(Math.round(x*5),Math.round(y*9),Math.round(z*5));
+  if(!top||true){x+=(sn(x*5,y*9,z*5+1)-.5)*.16;z+=(sn(x*5+2,y*9,z*5)-.5)*.16}
+  if(top)y+=(n1-.5)*.18;
+  // dik basamaklı yüzey: yüksekliğe göre kademe
+  const band=Math.floor((y+.5)*9),pc=pal[(band*7+Math.floor(sn(band,3,1)*5))%pal.length],sh=.88+.2*sn(band,7,2)+(top?.12:0);
+  p.setXYZ(i,x,y,z);col[i*3]=pc[0]*sh;col[i*3+1]=pc[1]*sh;col[i*3+2]=pc[2]*sh}
+ g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();return g}
+function build(){
+ const g=rockGeo(),mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,flatShading:true});
+ const mk=(n,fn)=>{const im=new THREE.InstancedMesh(g,mat,n);im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;im.renderOrder=-1;scene.add(im);const it=[];for(let i=0;i<n;i++){const o=fn(i);it.push(o);im.setColorAt(i,new THREE.Color().setScalar(.85+Math.random()*.3))}im.instanceColor.needsUpdate=true;return{im,it}};
+ const near=mk(56,i=>{const sd=i%2?1:-1,k=(i>>1);return{side:sd,z:-k*650/28-Math.random()*8,sx:16+Math.random()*10,sy:9+Math.random()*14,sz:36+Math.random()*16,off:15+Math.random()*7,rot:(Math.random()-.5)*.14}});
+ const far=mk(32,i=>{const sd=i%2?1:-1,k=(i>>1);return{side:sd,z:-k*650/16-Math.random()*10,sx:30+Math.random()*20,sy:24+Math.random()*26,sz:70+Math.random()*30,off:34+Math.random()*16,rot:(Math.random()-.5)*.2}});
+ const bg=new THREE.IcosahedronGeometry(1,0),bm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,flatShading:true});
+ const bu=new THREE.InstancedMesh(bg,bm,110);bu.frustumCulled=false;bu.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(bu);const bit=[];
+ for(let i=0;i<110;i++){bit.push({z:-Math.random()*650,x:(Math.random()<.5?-1:1)*(11+Math.random()*13),s:.5+Math.random()*.9});bu.setColorAt(i,new THREE.Color().setHSL(.12+Math.random()*.06,.35,.18+Math.random()*.1))}
+ bu.instanceColor.needsUpdate=true;
+ M={near,far,bu,bit,mat,bm};return M}
+const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_v=new THREE.Vector3(),_s=new THREE.Vector3();
+function step(pz){if(!M||!M.near.im.visible)return;treeS.forEach(g=>{g.im.visible=false});const hy=P&&uHs.value?HYf(pz):0;
+ for(const L of[M.near,M.far]){const im=L.im;for(let i=0,n=L.it.length;i<n;i++){const o=L.it[i];let d=(pz+130-o.z)%650;if(d<0)d+=650;o.z=pz+130-d;
+  const x=cx(o.z)+o.side*(o.off+o.sx/2),y=(uHs.value?HYf(o.z)-hy:0)+o.sy/2-1.4;
+  _q.setFromEuler(_e.set(0,o.rot*o.side,0));im.setMatrixAt(i,_m.compose(_v.set(x,y,o.z),_q,_s.set(o.sx,o.sy,o.sz)))}im.instanceMatrix.needsUpdate=true}
+ const bu=M.bu;for(let i=0;i<M.bit.length;i++){const o=M.bit[i];let d=(pz+130-o.z)%650;if(d<0)d+=650;o.z=pz+130-d;
+  _q.identity();bu.setMatrixAt(i,_m.compose(_v.set(cx(o.z)+o.x,(uHs.value?HYf(o.z)-hy:0)+.15*o.s,o.z),_q,_s.set(o.s*1.3,o.s*.7,o.s*1.1)))}bu.instanceMatrix.needsUpdate=true}
+function env(on){if(on&&!M)build();if(M){M.near.im.visible=M.far.im.visible=M.bu.visible=!!on}
+ treeS.forEach(g=>{if(on){if(g.im.visible){g.im.userData.hid=1;g.im.visible=false}}else if(g.im.userData.hid){g.im.userData.hid=0;g.im.visible=true}})}
+const _at=applyTheme;applyTheme=function(L){_at(L);try{const T=THS[Math.max(1,Math.min(30,L||1))];env(!!(T&&T.my))}catch(e){console.error('myc',e)}};
+const _ls=lmStep;lmStep=function(pz,tm){_ls(pz,tm);try{step(pz)}catch(e){}};
+window.MYC={env,step};
+})();
+
 function weatherStep(dt){rgTailStep();uHb.value=uHs.value?HYf(P.z):0;if(uHs.value&&skid.count){const a=skid.instanceMatrix.array;for(let i=0;i<skid.count;i++)a[i*16+13]=.05+skH[i]-uHb.value;skid.instanceMatrix.needsUpdate=true}{const a=uHs.value?Math.atan((HYf(P.z-2)-HYf(P.z+2))/4):0,kp=(st==='count'||st==='menu')?1:Math.min(1,dt*5);drSl+=(a-drSl)*kp;gPit+=((uHs.value>1.5?a*.45:a)-gPit)*kp}v21Step(dt);driverStep(dt);treeStep(P.z);beamStep();dropsStep(dt);sprayStep(dt);boltStep(dt);const T=TH,cp=cam.position,v=Math.max(P.v||0,0);
  if(T.hl){const z=P.z;hlS.position.set(P.x+cx(z),.9,z-P.hl);hlS.target.position.set(P.x+cx(z-45),0,z-45);hlS.target.updateMatrixWorld()}
  if(T.w==='rain'){rainL.position.copy(cp);const k=.028;for(let i=0;i<NRD;i++){let x=rLoc[i*3],y=rLoc[i*3+1]-30*dt,z=rLoc[i*3+2]+v*dt;if(y<-1){y=15;x=(R()-.5)*34;z=6-R()*46}if(z>6){z-=46}rLoc[i*3]=x;rLoc[i*3+1]=y;rLoc[i*3+2]=z;const o=i*6;rPos[o]=x;rPos[o+1]=y;rPos[o+2]=z;rPos[o+3]=x;rPos[o+4]=y+30*k;rPos[o+5]=z-v*k}rGeo.attributes.position.needsUpdate=true}
@@ -4624,11 +4669,11 @@ const CRC=[
  {id:'fr',nm:'FRANSA',city:'Paris',lm:'Eyfel Kulesi'},
  {id:'uk',nm:'İNGİLTERE',city:'Londra',lm:'Tower Bridge'}];
 const CRST=[
- {c:0,n:'Kuala Lumpur Sokakları',d:1,th:1,km:3},
- {c:0,n:'Langkawi Yağmuru',d:2,th:3,km:3},
- {c:0,n:'Cameron Dağ Yolu',d:3,th:2,km:4,car:'Mini'},
- {c:0,n:'Penang Gecesi',d:4,th:5,km:4},
- {c:0,n:'Petronas Finali',d:5,th:6,km:5,car:'Carrera'},
+ {c:0,n:'Kuala Lumpur Sokakları',d:1,th:21,km:3},
+ {c:0,n:'Langkawi Yağmuru',d:2,th:23,km:3},
+ {c:0,n:'Cameron Dağ Yolu',d:3,th:22,km:4,car:'Mini'},
+ {c:0,n:'Penang Gecesi',d:4,th:25,km:4},
+ {c:0,n:'Petronas Finali',d:5,th:26,km:5,car:'Carrera'},
  {c:1,n:'Paris Bulvarları',d:4,th:2,km:4},
  {c:1,n:'Normandiya Yağmuru',d:5,th:3,km:5,car:'Supra'},
  {c:1,n:'Provence Sabahı',d:6,th:6,km:5},
@@ -5704,6 +5749,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.12',n:['Kariyer Malezya haritası yeniden tasarlandı: kayalık kanyon otoyolu, koyu asfalt, sıcak ışık ve kuru bitki örtüsü.']},
 {v:'v10.2.11',n:['Motor sesi temizlendi: araç kaydındaki yol/rüzgâr gürültüsü ayıklandı, yalnızca motorun harmonik sesi bırakıldı; motor, vites ve egzoz patlaması seviyeleri düşürüldü.']},
 {v:'v10.2.10',n:['Araç sesleri yenilendi: hızlanma (devir katmanları), yavaşlama, vites geçişleri ve egzoz patlamaları referans videodaki gerçek araç kaydından kesilen seslerle değiştirildi.']},
 {v:'v10.2.9',n:['Lobi: Sezon kartında yüzde ilerlemesi yuvarlak halka olarak gösteriliyor, karttaki sezon adı kaldırıldı, kalan süre eklendi.']},
