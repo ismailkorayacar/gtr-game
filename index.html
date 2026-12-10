@@ -3655,102 +3655,6 @@ const _at=applyTheme;applyTheme=function(L){_at(L);try{const T=THS[Math.max(1,Ma
 const _ls=lmStep;lmStep=function(pz,tm){_ls(pz,tm);try{step(pz)}catch(e){}};
 window.MYC={env,step};
 })();
-
-/* ===== v10.2.14 OTOBAN ÇIKIŞLARI (Isınma Turu · Güneşli) ===== */
-(function(){
-const NS=3;let PER=1040,H=null;
-const sm=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
-const CL=s=>12.6+19*sm(s/85)+Math.max(0,s-85)*.22, HW=4.6, LEN=170;
-function tex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f(g,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
-function chev(g,w,h,n,col1,col2){g.clearRect(0,0,w,h);g.lineJoin='round';g.lineCap='round';const lw=h*.16,step=w/(n+.6);
- for(let i=0;i<n;i++){const x=w*.12+i*step+step*.6,tip=x-step*.55;g.beginPath();g.moveTo(x,h*.1);g.lineTo(tip,h*.5);g.lineTo(x,h*.9);
-  g.shadowColor=col1;g.shadowBlur=h*.22;g.strokeStyle=col1;g.lineWidth=lw;g.stroke();g.shadowBlur=h*.08;g.strokeStyle=col2;g.lineWidth=lw*.38;g.stroke()}}
-function build(){
- const asM=bendMat(new THREE.MeshStandardMaterial({map:asT,color:0xd0d0d4,roughness:.95,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}));
- const lnM2=bendMat(new THREE.MeshStandardMaterial({color:0xe8e8e8,roughness:.6,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6}));
- const rlM=bendMat(new THREE.MeshStandardMaterial({color:0xc4c8ce,metalness:.5,roughness:.45,side:THREE.DoubleSide}));
- const pM=bendMat(new THREE.MeshStandardMaterial({color:0x30343b,roughness:.8,metalness:.3,side:THREE.DoubleSide}));
- const tA=tex(512,128,(g,w,h)=>chev(g,w,h,4,'#ff2fd6','#ffffff')),tB=tex(512,128,(g,w,h)=>chev(g,w,h,4,'#25e6ff','#ffffff'));
- const nA=bendMat(new THREE.MeshBasicMaterial({map:tA,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-9,polygonOffsetUnits:-9}));
- const nB=bendMat(new THREE.MeshBasicMaterial({map:tB,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
- const stT=tex(256,64,(g,w,h)=>{g.fillStyle='#f4f4f4';g.fillRect(0,0,w,h);g.fillStyle='#d8261f';for(let x=-h;x<w+h;x+=44){g.beginPath();g.moveTo(x,h);g.lineTo(x+22,h);g.lineTo(x+22+h,0);g.lineTo(x+h,0);g.fill()}});
- const stM=bendMat(new THREE.MeshStandardMaterial({map:stT,roughness:.6,side:THREE.DoubleSide}));
- const beM=new THREE.MeshBasicMaterial({color:0xff2a2a,toneMapped:false}),bg=new THREE.SphereGeometry(.28,10,8);
- const gs=[];
- for(let k=0;k<NS;k++){const g=new THREE.Group();const rg=new THREE.Group();g.add(rg);g.userData.rg=rg;
-  // geometri: asfalt + çizgiler + korkuluk
-  const A=[],AU=[],Lp=[],Rp=[],N=Math.round(LEN/5);
-  const quad=(arr,p0,p1,p2,p3)=>{arr.push(...p0,...p1,...p2,...p0,...p2,...p3)};
-  for(let i=0;i<N;i++){const s0=i*5,s1=s0+5,c0=CL(s0),c1=CL(s1),z0=-s0,z1=-s1;
-   const a=[c0-HW,.02,z0],b=[c0+HW,.02,z0],c=[c1+HW,.02,z1],d=[c1-HW,.02,z1];quad(A,a,b,c,d);
-   [a,b,c,a,c,d].forEach(p=>AU.push(p[0]/7.045,p[2]/7.045));
-   for(const e of[-1,1]){const o=HW-.3,w=.09;quad(Lp,[c0+e*o-w,.035,z0],[c0+e*o+w,.035,z0],[c1+e*o+w,.035,z1],[c1+e*o-w,.035,z1])}
-   for(const e of[-1,1]){if(e<0&&s0<28)continue;const o=HW+.7,x0=c0+e*o,x1=c1+e*o;quad(Rp,[x0,.42,z0],[x0,1.0,z0],[x1,1.0,z1],[x1,.42,z1]);
-    if(i%2===0){quad(Rp,[x0-.07,0,z0],[x0+.07,0,z0],[x0+.07,.95,z0],[x0-.07,.95,z0])}}}
-  const mk=(arr,mat,uv)=>{const ge=new THREE.BufferGeometry();ge.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));if(uv)ge.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));ge.computeVertexNormals();const m=new THREE.Mesh(ge,mat);m.frustumCulled=false;rg.add(m);return m};
-  mk(A,asM,AU);mk(Lp,lnM2);mk(Rp,rlM);
-  // kapalı giriş bariyeri
-  {const sB=20,cx0=CL(sB);const m=new THREE.Mesh(new THREE.PlaneGeometry(HW*2+1.2,1.15),stM);m.position.set(cx0,.75,-sB);m.frustumCulled=false;rg.add(m);
-   for(const e of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.18,1.4,.18),pM);p.position.set(cx0+e*(HW+.5),.7,-sB);p.frustumCulled=false;rg.add(p);const bm=new THREE.Mesh(bg,beM);bm.position.set(cx0+e*(HW+.5),1.55,-sB);bm.frustumCulled=false;rg.add(bm);g.userData['bm'+(e<0?0:1)]=bm}}
-  // yolda neon oklar (soldan devam): çıkış sağdaysa ok sola
-  const ag=new THREE.Group();g.add(ag);g.userData.ag=ag;[34,64,94,124].forEach((s,j)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(7,1.75),j%2?nB:nA);m.rotation.x=-Math.PI/2;m.position.set(5.25,.06,s);m.frustumCulled=false;ag.add(m)});
-  // portal: üstte neon pano
-  {const zG=165;for(const e of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(.5,7,.5),pM);p.position.set(e*10.8,3.5,zG);p.frustumCulled=false;g.add(p)}
-   const bm=new THREE.Mesh(new THREE.BoxGeometry(22,.7,.7),pM);bm.position.set(0,7,zG);bm.frustumCulled=false;g.add(bm);
-   const pn=new THREE.Mesh(new THREE.BoxGeometry(9,3,.3),new THREE.MeshStandardMaterial({color:0x0b0c12,roughness:.6}));pn.position.set(-1.2,5.1,zG);pn.userData.pn=1;g.add(pn);
-   const ar=new THREE.Mesh(new THREE.PlaneGeometry(8.2,2.05),nA);ar.position.set(-1.2,5.1,zG+.22);ar.frustumCulled=false;g.add(ar);
-   // yan levha: kapalı çıkış
-   const cl2=new THREE.Mesh(new THREE.PlaneGeometry(3,3),new THREE.MeshBasicMaterial({map:tex(128,128,(g2,w,h)=>{g2.fillStyle='#b01010';g2.beginPath();g2.arc(w/2,h/2,w*.46,0,7);g2.fill();g2.strokeStyle='#fff';g2.lineWidth=w*.09;g2.stroke();g2.beginPath();g2.moveTo(w*.28,h*.28);g2.lineTo(w*.72,h*.72);g2.moveTo(w*.72,h*.28);g2.lineTo(w*.28,h*.72);g2.stroke()}),toneMapped:false,transparent:true}));cl2.position.set(5.3,5.1,zG+.22);g.add(cl2)}
-  g.visible=false;g.userData.k=k;scene.add(g);gs.push({g,z:-k*(1040/NS)-300,n:0})}
- return {gs}}
-function step(pz,tm){
- const wu=curTh===1&&CR&&CR.wu,cy=curTh===28,on=wu||cy;PER=1040;
- if(!on){if(H)H.gs.forEach(o=>o.g.visible=false);return}
- if(!H)H=build();
- H.gs.forEach(o=>{let d=(pz+130-o.z)%PER;if(d<0)d+=PER;o.z=pz+130-d;
-  const n=Math.round((o.z+300)/(PER/NS)),h=((n*2654435761)>>>0)>>>16,side=(h&1)?1:-1;
-  o.g.visible=true;o.g.userData.rg.visible=true;o.g.position.set(0,0,o.z);if(o.g.scale.x!==side)o.g.scale.x=side;
-  const bl=((tm*2.2)%1)<.5;o.g.userData.bm0&&(o.g.userData.bm0.visible=bl);o.g.userData.bm1&&(o.g.userData.bm1.visible=!bl)})}
-(function lp(){try{if(typeof P!=='undefined'&&P)step(P.z,performance.now()/1000)}catch(e){console.error('hwy',e)}requestAnimationFrame(lp)})();
-window.HWY={step,slots:()=>H?H.gs.filter(o=>o.g.visible).map(o=>({z:o.z,side:o.g.scale.x})):[]};
-})();
-/* ===== v10.2.15 ŞEHİR OTOBANI (Şehir Yarışı): otoban + iki yanda gökdelenler ===== */
-(function(){
-THS[28]=Object.assign({},THS[18],{ck:'cty28',ct:0,gm:1,lm:null,cty:1,cu:[16,9,.0042,.011,1,0],gc:0x15151b,ac:0xb4b4bc,fog:[0x1a1830,60,380]});
-let M=null;
-function wtex(){const N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),e=document.createElement('canvas');e.width=e.height=N;const h=e.getContext('2d');
- g.fillStyle='#15192b';g.fillRect(0,0,N,N);h.fillStyle='#000';h.fillRect(0,0,N,N);
- const cols=['#ffd27a','#ffe9b8','#7fe3ff','#ff9ad5','#fff4d8'];
- for(let y=0;y<8;y++)for(let x=0;x<8;x++){const px=x*32+5,py=y*32+6;g.fillStyle='#232a44';g.fillRect(px,py,22,20);
-  if(Math.random()<.46){const col=cols[Math.floor(Math.random()*cols.length)];h.fillStyle=col;h.fillRect(px,py,22,20);g.fillStyle=col;g.globalAlpha=.55;g.fillRect(px,py,22,20);g.globalAlpha=1}}
- const t=new THREE.CanvasTexture(c),et=new THREE.CanvasTexture(e);for(const q of[t,et]){q.wrapS=q.wrapT=THREE.RepeatWrapping;q.anisotropy=4}t.encoding=THREE.sRGBEncoding;et.encoding=THREE.sRGBEncoding;return{t,et}}
-function bGeo(w,hh,d){const g=new THREE.BoxGeometry(w,hh,d),p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;
- for(let i=0;i<p.count;i++){const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));let u,v;
-  if(ny>.5){u=0;v=0}else if(nx>.5){u=p.getZ(i)/17;v=p.getY(i)/19}else{u=p.getX(i)/17;v=p.getY(i)/19}uv.setXY(i,u,v)}
- g.translate(0,hh/2,0);return g}
-function build(){const T=wtex();
- const mat=new THREE.MeshStandardMaterial({map:T.t,emissiveMap:T.et,emissive:0xffffff,emissiveIntensity:1.1,roughness:.55,metalness:.25,color:0xffffff});
- const L=[],R=Math.random;let sd=7;const rs=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
- const defs=[[18,70,24],[22,100,26],[16,130,22],[26,60,30],[20,160,24],[24,90,28]];
- defs.forEach((d,k)=>{const im=new THREE.InstancedMesh(bGeo(d[0],d[1],d[2]),mat,16);im.frustumCulled=false;im.visible=false;scene.add(im);
-  const it=[];for(let i=0;i<16;i++)it.push({z:-rs()*650+130,side:rs()<.5?-1:1,off:26+rs()*34+(i%2?30:0),rot:0});L.push({im,it,d})});
- const far=new THREE.InstancedMesh(bGeo(30,240,34),mat,26);far.frustumCulled=false;far.visible=false;scene.add(far);
- const fit=[];for(let i=0;i<26;i++)fit.push({z:-rs()*650+130,side:rs()<.5?-1:1,off:110+rs()*80,sy:.6+rs()*.9});
- M={L,far,fit}}
-const _q=new THREE.Quaternion(),_m=new THREE.Matrix4(),_v=new THREE.Vector3(),_s=new THREE.Vector3(1,1,1);
-function busy(z,side){if(!window.HWY)return false;const S=window.HWY.slots();for(const o of S){if(o.side===side&&z<o.z+40&&z>o.z-300)return true}return false}
-function step(pz){if(!M||!M.far.visible)return;treeS.forEach(g=>{g.im.visible=false});const hy=uHs.value?HYf(pz):0;
- for(const Ly of M.L){const im=Ly.im;for(let i=0;i<Ly.it.length;i++){const o=Ly.it[i];let d=(pz+130-o.z)%650;if(d<0)d+=650;o.z=pz+130-d;
-  const off=o.off+(busy(o.z,o.side)?95:0);_s.set(1,1,1);im.setMatrixAt(i,_m.compose(_v.set(cx(o.z)+o.side*(off+Ly.d[0]/2),(uHs.value?HYf(o.z)-hy:0)-1.2,o.z),_q.identity(),_s))}im.instanceMatrix.needsUpdate=true}
- for(let i=0;i<M.fit.length;i++){const o=M.fit[i];let d=(pz+130-o.z)%650;if(d<0)d+=650;o.z=pz+130-d;
-  M.far.setMatrixAt(i,_m.compose(_v.set(cx(o.z)+o.side*(o.off+15),(uHs.value?HYf(o.z)-hy:0)-1.2,o.z),_q.identity(),_s.set(1,o.sy,1)))}M.far.instanceMatrix.needsUpdate=true}
-function env(on){if(on&&!M)build();if(M){M.L.forEach(l=>l.im.visible=!!on);M.far.visible=!!on}
- treeS.forEach(g=>{if(on){if(g.im.visible){g.im.userData.hid=1;g.im.visible=false}}else if(g.im.userData.hid){g.im.userData.hid=0;g.im.visible=true}})}
-const _at=applyTheme;applyTheme=function(L){_at(L);try{const T=THS[Math.max(1,Math.min(30,L||1))];env(!!(T&&T.cty))}catch(e){console.error('cty',e)}};
-(function lp(){try{if(typeof P!=='undefined'&&P&&M&&M.far.visible)step(P.z)}catch(e){console.error('cty',e)}requestAnimationFrame(lp)})();
-window.CTY={env};
-})();
-
 function weatherStep(dt){rgTailStep();uHb.value=uHs.value?HYf(P.z):0;if(uHs.value&&skid.count){const a=skid.instanceMatrix.array;for(let i=0;i<skid.count;i++)a[i*16+13]=.05+skH[i]-uHb.value;skid.instanceMatrix.needsUpdate=true}{const a=uHs.value?Math.atan((HYf(P.z-2)-HYf(P.z+2))/4):0,kp=(st==='count'||st==='menu')?1:Math.min(1,dt*5);drSl+=(a-drSl)*kp;gPit+=((uHs.value>1.5?a*.45:a)-gPit)*kp}v21Step(dt);driverStep(dt);treeStep(P.z);beamStep();dropsStep(dt);sprayStep(dt);boltStep(dt);const T=TH,cp=cam.position,v=Math.max(P.v||0,0);
  if(T.hl){const z=P.z;hlS.position.set(P.x+cx(z),.9,z-P.hl);hlS.target.position.set(P.x+cx(z-45),0,z-45);hlS.target.updateMatrixWorld()}
  if(T.w==='rain'){rainL.position.copy(cp);const k=.028;for(let i=0;i<NRD;i++){let x=rLoc[i*3],y=rLoc[i*3+1]-30*dt,z=rLoc[i*3+2]+v*dt;if(y<-1){y=15;x=(R()-.5)*34;z=6-R()*46}if(z>6){z-=46}rLoc[i*3]=x;rLoc[i*3+1]=y;rLoc[i*3+2]=z;const o=i*6;rPos[o]=x;rPos[o+1]=y;rPos[o+2]=z;rPos[o+3]=x;rPos[o+4]=y+30*k;rPos[o+5]=z-v*k}rGeo.attributes.position.needsUpdate=true}
@@ -4269,7 +4173,7 @@ const EVS=[
  {id:'ct',t0:EVT1,df:2,nm:'Max 300 km/s',hn:'CIRCUIT',days:30,th:12,km:9,laps:3,lk:3,reward:1200,max:300,tag:'CIRCUIT · VİRAJLI DAĞ YOLU',bg:'linear-gradient(135deg,#ff7a3d,#7a2a9a)',ds:'Sadece maksimum hızı 300 km/s ve altı araçlar katılabilir. Çok virajlı dağ yolunda her biri 3 km olan 3 lap (toplam 9 km).',ru:['Araç hız sınırı: 300 km/s','Çok virajlı yol: 3 lap × 3 km = 9 km','Hangi lapta olduğun üst ortada gösterilir','Bitirince ödül dönem boyunca bir kez verilir']},
  {id:'mi',t0:EVT1,df:1,nm:'Miami Yarışı',hn:'MIAMI',days:30,th:19,km:6,laps:3,lk:2,reward:2000,max:999,hm:'Miami Sahil Yolu',loc:'Miami',tag:'MIAMI · 3 TUR × 2 KM',bg:'linear-gradient(135deg,#ff4f9a,#ff9a3c)',ds:'Miami Beach sahil caddesinde gündüz yarışı: palmiyeli park, pastel Art Deco binalar, plaj ve turkuaz deniz. 3 şeritli yol, solda yeşil bisiklet yolu, sağda yaya yolu. Her biri 2 km olan 3 tur (toplam 6 km), trafik ve 2 rakip pilot.',ru:['İstediğin aracı seçip yarışabilirsin','Parkur: 3 tur × 2 km = 6 km (hangi turda olduğun üst ortada gösterilir)','Yolda normal zorlukta trafik var','Yolda 2 rakip araç var, temas serbest: rakibe çarpmak %5 hasar verir, trafiğe çarpmak normal hasar verir','Yolda NOS toplanır, P puanı yoktur','Ödül: 1. sıra 2000, 2. sıra 1000, 3. sıra 500','%100 hasarda yarış biter ve son sırada sayılırsın','Ödül her yarışta verilir']},
  {id:'fs',t0:EVT1,df:1,nm:'Festival Yarışı',hn:'FESTİVAL',days:30,th:17,km:6,laps:3,lk:2,reward:2000,max:999,hm:'Festival',loc:'Festival Alanı',tag:'FESTİVAL · PvE CIRCUIT',bg:'linear-gradient(135deg,#2a0a5a,#ff3da8)',ds:'Yağmurlu festival gecesinde, neon ışıklı dönme dolap ve ışıklı kapıların arasında 3 lap yarış: her lap 2 km, toplam 6 km. Sen ve 3 rakip pilot yarışırsın; sıralaman bitişte belirlenir.',ru:['İstediğin aracı seçip yarışabilirsin','Festival pisti: çok virajlı, trafiksiz; 3 lap × 2 km = 6 km','Hangi lapta ve kaçıncı sırada olduğun üstte gösterilir','Yolda 3 rakip araç var, temas serbest: rakibe çarpmak %5 hasar verir','Yolda NOS toplanır, P puanı yoktur','Ödül: 1. sıra 2000, 2. sıra 1000, 3. sıra 500, 4. sıra ödül yok','%100 hasarda yarış biter ve son sırada sayılırsın','Ödül her yarışta verilir']},
- {id:'cy',t0:EVT1,df:1,nm:'Şehir Yarışı',hn:'ŞEHİR',days:30,th:28,km:6,laps:3,lk:2,reward:2000,max:999,hm:'Şehir Merkezi',loc:'Şehir Merkezi',tag:'ŞEHİR · 3 TUR × 2 KM',bg:'linear-gradient(135deg,#0b1f4a,#00d4ff)',ds:'Gece şehir caddesinde 3 tur yarış: gökdelenler, ışıklı vitrinler, kavşaklar ve trafik ışıkları arasında 2 km’lik 3 tur (toplam 6 km). Girilemeyen sapaklar neon oklarla gösterilir; ana caddede kal. Trafik ve 2 rakip pilot seni bekliyor.',ru:['İstediğin aracı seçip yarışabilirsin','Parkur: 3 tur × 2 km = 6 km (hangi turda olduğun üst ortada gösterilir)','Neon oklar girilemeyen sapakları gösterir: okun gösterdiği yönün tersinde ana yoldan devam et','Yolda normal zorlukta trafik var','Yolda 2 rakip araç var, temas serbest: rakibe çarpmak %5 hasar verir, trafiğe çarpmak normal hasar verir','Yolda NOS toplanır, P puanı yoktur','Ödül: 1. sıra 2000, 2. sıra 1000, 3. sıra 500','%100 hasarda yarış biter ve son sırada sayılırsın','Ödül her yarışta verilir']}];
+ {id:'cy',t0:EVT1,df:1,nm:'Şehir Yarışı',hn:'ŞEHİR',days:30,th:18,km:6,laps:3,lk:2,reward:2000,max:999,hm:'Şehir Merkezi',loc:'Şehir Merkezi',tag:'ŞEHİR · 3 TUR × 2 KM',bg:'linear-gradient(135deg,#0b1f4a,#00d4ff)',ds:'Gece şehir caddesinde 3 tur yarış: gökdelenler, ışıklı vitrinler, kavşaklar ve trafik ışıkları arasında 2 km’lik 3 tur (toplam 6 km). Girilemeyen sapaklar neon oklarla gösterilir; ana caddede kal. Trafik ve 2 rakip pilot seni bekliyor.',ru:['İstediğin aracı seçip yarışabilirsin','Parkur: 3 tur × 2 km = 6 km (hangi turda olduğun üst ortada gösterilir)','Neon oklar girilemeyen sapakları gösterir: okun gösterdiği yönün tersinde ana yoldan devam et','Yolda normal zorlukta trafik var','Yolda 2 rakip araç var, temas serbest: rakibe çarpmak %5 hasar verir, trafiğe çarpmak normal hasar verir','Yolda NOS toplanır, P puanı yoktur','Ödül: 1. sıra 2000, 2. sıra 1000, 3. sıra 500','%100 hasarda yarış biter ve son sırada sayılırsın','Ödül her yarışta verilir']}];
 /* ANA MOD / ALT MOD KURALLARI (yeni ana mod eklenirse EVG'ye yazmak yeter, hepsi otomatik uygulanır):
    - Sonuç ekranı (KAZANDIN / SÜRE BİTTİ / HASAR): sol üstte 'ETKİNLİK' yerine ana mod adı (EVG nm), altında alt mod adı (EVS nm);
    - alt butonlar: LOBİ, TEKRAR OYNA, REKORLAR (ETKİNLİKLER yok), yarı saydam ikonlu aynı buton tasarımı;
@@ -5871,6 +5775,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.16',n:['Isınma Turu ve Şehir Yarışı haritalarındaki otoban sapakları, neon oklar, portal ve bariyerler kaldırıldı; haritalar v10.2.13 haline döndü.', 'Şehir Yarışı yine orijinal gece şehir caddesinde yarışılır (3 tur × 2 km).']},
 {v:'v10.2.15',n:['Motor sesleri v9.69 sürümündeki haline döndürüldü: kalkış, hızlanma, vites geçişi (yeni sentez motor ve yeni kayıt sesleri kaldırıldı).', 'Şehir Yarışı yeniden yapıldı: gece şehir otobanı; iki yanda gökdelenler, sağa ve sola ayrılan kapalı sapaklar, girişte bariyer ve neon yön okları.', 'Isınma Turu sapak yolları ve şehir sapakları aynı sistemle çalışır (araçlar sapağa giremez).']},
 {v:'v10.2.14',n:['Isınma Turu · Güneşli: otobandan çıkan sapaklar eklendi. Sapaklar kapalıdır; girişte şeritli bariyer, yolda ve portalda neon oklar ana yolda kalmanı gösterir (çıkış sağdaysa ok sola).', 'Yeni etkinlik: Şehir Yarışı (gece şehir caddesi, 3 tur × 2 km, rakipli, neon yön okları). Süresi 1 ay.', 'Tüm mevcut etkinliklerin süresi 1 ay (30 gün) olarak yenilendi.']},
 {v:'v10.2.13',n:['Malezya kaya duvarları katmanlı kumtaşı dokusu ve pürüzsüz gölgelemeyle yenilendi (üçgen görünüm giderildi).','Yeni motor sesi: gerçek zamanlı fiziksel motor sentezi eklendi (Ayarlar > Motor sesi ile eski kayıt tabanlı sese dönülebilir).','Sezon ekranı: Tümünü topla butonu hizası ve seviye dairesinde "Sv." düzeltildi.']},
