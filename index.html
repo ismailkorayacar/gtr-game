@@ -5556,9 +5556,10 @@ var pdG=false,pdB=false,pdH=false;
       const k = s.peakK * s.sharp;
       s.cls = k >= TRK.cfg.chevK ? 'chevron' : k >= TRK.cfg.kerbK ? 'kerb' : k > 0.001 ? 'bend' : 'straight';
     });
-    TRK.stages[th] = { name: def.name || ('stage' + th), period, biome: def.biome || 'urban', segments: S };
-    if (THS && THS[th]) THS[th].trk = TRK.stages[th];
-    return TRK.stages[th];
+    const key = def.key || th;                      // def.key = named stage that is NOT bound to a theme (selected by mode, e.g. 'wu1')
+    TRK.stages[key] = { name: def.name || ('stage' + key), period, biome: def.biome || 'urban', segments: S, props: def.props || {} };
+    if (!def.key && THS && THS[th]) THS[th].trk = TRK.stages[key];
+    return TRK.stages[key];
   };
 
   TRK.report = function (th) {
@@ -5594,6 +5595,11 @@ var pdG=false,pdB=false,pdH=false;
 
   TRK.define(26, { name: 'Petronas Finale', biome: U, segments: mk([
     [100, 700, 80, 4], [1000, 800, -110, -6], [1950, 500, 60, 5], [2600, 360, -70, -4], [3100, 300, 86, 3], [3500, 260, -96, -5], [3800, 260, 50, 3]], [U]) });
+
+  // Warm-up (sunny) highway: long sweeping curves, gentle rolling hills, two tighter bends that earn kerbs
+  TRK.define(1, { key: 'wu1', name: 'Warm-up Highway', biome: C, props: { fog: false, foliage: false, ridges: false }, segments: [
+    seg(150, 420, 60, 4, C), seg(700, 300, -70, -5, C), seg(1150, 260, 62, 5, M), seg(1500, 360, -84, -4, M),
+    seg(2000, 500, 70, 5, C), seg(2650, 320, -58, -4, C), seg(3100, 240, 50, 3, U), seg(3450, 400, -70, -5, C), seg(3900, 190, 40, 1, C)] });
 
   /* ------------------------------------------------------------------ *
    * 4. PROCEDURAL PBR ASPHALT  (albedo + normal + roughness CanvasTextures, tileable 512 px ≙ 7.045 m)
@@ -5820,7 +5826,11 @@ var pdG=false,pdB=false,pdH=false;
   const _at = applyTheme;
   applyTheme = function (L) {
     _at(L);
-    try { const T = THS[Math.max(1, Math.min(30, L || 1))]; if (T && T.trk) applyStage(T.trk); else clearStage(); } catch (e) { console.error('TRK', e); }
+    try {
+      const T = THS[Math.max(1, Math.min(30, L || 1))];
+      const stg = (T && T.trk) || (L === 1 && typeof plMode !== 'undefined' && plMode === 'wu' ? TRK.stages.wu1 : null);   // warm-up daytime uses its own route
+      if (stg) applyStage(stg); else clearStage();
+    } catch (e) { console.error('TRK', e); }
   };
 
   const tmp = new THREE.Vector3();
@@ -6060,17 +6070,194 @@ var pdG=false,pdB=false,pdH=false;
   function fogStep() { const f = scene.fog; if (f && f.isFogExp2 && f.far) f.density = cfg.fogK / f.far; }
 
   /* ---------- hooks ---------- */
+  const pf = k => !(TRK.active && TRK.active.props && TRK.active.props[k] === false);   // per-stage opt-out: props.{foliage,ridges,fog}
   const guard = () => typeof ROADK !== 'undefined' && ROADK.forEach(m => { if (m.userData.k === 'gr') m.visible = false; });   // replace the tile guardrails
   TRK.hooks.on.push(() => {
     if (!S) build(); S.rc.fill(-1e9); S.pc.fill(-1e9); S.lc.fill(-1e9);
-    S.meshes.forEach(m => m.visible = true); S.ridges.visible = true; guard(); fogOn();
+    S.meshes.forEach(m => m.visible = true); [S.palm, S.pine, S.bTrunk, S.bCrown, S.bush].forEach(m => m.visible = pf('foliage')); S.ridges.visible = pf('ridges'); guard(); if (pf('fog')) fogOn(); else fogOff();
   });
   TRK.hooks.off.push(() => { if (!S) return; S.meshes.forEach(m => m.visible = false); S.ridges.visible = false; fogOff(); });
-  TRK.hooks.upd.push(() => { if (!S) return; guard(); updateRails(P.z); updatePoles(P.z); updateLeaves(P.z); updateRidges(); fogStep(); });
+  TRK.hooks.upd.push(() => { if (!S) return; guard(); updateRails(P.z); updatePoles(P.z); if (pf('foliage')) updateLeaves(P.z); if (pf('ridges')) updateRidges(); fogStep(); });
   TRK.props = { cfg, rebuild() { if (S) { S.meshes.forEach(m => { scene.remove(m); m.dispose && m.dispose(); }); scene.remove(S.ridges); S = null; } if (TRK.on) { build(); S.meshes.forEach(m => m.visible = true); S.ridges.visible = true; } } };
 
   // module loaded while a Malaysia stage is already active -> run the 'on' hooks now
   if (TRK.on) TRK.hooks.on.forEach(f => f(TRK.active));
+})();
+</script>
+<script>/* trackx4.v1.js — Step 4: procedural sky dome, warm sun + shadow tuning, player contact shadow,
+ * speed-reactive FOV and a cheap speed-line / vignette overlay.
+ * Active whenever a TRK stage is active (Malaysia stages + warm-up daytime).  Requires trackx.v1.js.
+ *
+ * Per-frame work happens in a wrapped ren.render() for the main camera so that it runs AFTER the game has finished
+ * moving the camera and cars, and so that every temporary change (FOV boost) is undone right after the draw call.
+ */
+(function () {
+  'use strict';
+  const TRK = window.GTRTRK; if (!TRK) return;
+  const cfg = Object.assign(TRK.cfg, {
+    fovBoost: 7,          // extra degrees of FOV at full speed
+    fovV0: 30, fovV1: 105,// speed range (P.v) mapped to 0..1
+    lineMax: 0.26,        // max opacity of the speed lines
+    vigMax: 0.24,         // max edge darkening at full speed
+    shadowMap: 1536,      // sun shadow resolution while a TRK stage is active
+    warmSun: 0xffe2b4, warmMix: 0.28   // warm tint blended into the theme sun colour (daytime only)
+  });
+
+  /* ------------------------------------------------------------------ *
+   * 1. PROCEDURAL SKY DOME
+   * ------------------------------------------------------------------ */
+  const SKY_V = 'varying vec3 vDir;void main(){vDir=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+  const SKY_F = [
+    'varying vec3 vDir;uniform vec3 uHor,uZen,uSunDir,uSunCol;uniform float uDay,uSun,uTime;',
+    'float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}',
+    'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(7.1,3.7);a*=.5;}return s;}',
+    'void main(){',
+    ' vec3 d=normalize(vDir);float y=d.y;',
+    ' vec3 col=mix(uHor,uZen,pow(clamp(y,0.,1.),.55));',                                             // horizon -> zenith gradient
+    ' float sd=max(dot(d,normalize(uSunDir)),0.);',
+    ' col+=uSunCol*(pow(sd,6.)*.22+pow(sd,48.)*.5)*uSun*uDay;',                                      // warm glow around the sun
+    ' col+=uSunCol*smoothstep(.99935,.99975,sd)*3.*uSun*uDay;',                                      // sun disc
+    ' if(y>.02){',
+    '  vec2 uv=d.xz/(y+.18)*1.15+vec2(uTime*.012,uTime*.006);',
+    '  float c=fbm(uv*1.6),c2=fbm(uv*3.4+9.);float cl=smoothstep(.52,.78,c*.75+c2*.35);',
+    '  cl*=smoothstep(.02,.22,y);',                                                                  // fade into the horizon haze
+    '  float lit=clamp(.55+.7*(sd*.8+.2),0.,1.2);',
+    '  vec3 cc=mix(vec3(.62,.68,.78),vec3(1.),lit*.9)*mix(vec3(.07,.09,.16),vec3(1.),uDay);',
+    '  cc=mix(cc,uSunCol*1.1,pow(sd,10.)*.25*uDay);',
+    '  col=mix(col,cc,cl*.85);',
+    ' }',
+    ' float st=step(.9972,h21(floor(d.xz/(abs(y)+.25)*340.)))*smoothstep(.05,.4,y)*(1.-uDay);col+=vec3(.8,.85,1.)*st*.7;',   // stars at night
+    ' col=mix(col,uHor,exp(-max(y,0.)*7.)*.85);',                                                    // haze band == fog colour
+    ' if(y<0.)col=mix(uHor,uHor*.7,clamp(-y*4.,0.,1.));',
+    ' gl_FragColor=vec4(col,1.);',
+    ' #include <colorspace_fragment>',
+    '}'
+  ].join('\n');
+
+  const U = {
+    uHor: { value: new THREE.Color(0xbcd6ee) }, uZen: { value: new THREE.Color(0x2a6fd6) }, uSunDir: { value: new THREE.Vector3(0.4, 0.5, -0.6) },
+    uSunCol: { value: new THREE.Color(0xfff0d0) }, uDay: { value: 1 }, uSun: { value: 1 }, uTime: { value: 0 }
+  };
+  let dome = null;
+  function buildDome() {
+    const m = new THREE.ShaderMaterial({ uniforms: U, vertexShader: SKY_V, fragmentShader: SKY_F, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false });
+    dome = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), m);
+    dome.renderOrder = -10; dome.frustumCulled = false; dome.visible = false; scene.add(dome);
+  }
+  const _a = new THREE.Color(), _b = new THREE.Color();
+  function skyStep(dt) {
+    const f = scene.fog && scene.fog.color ? scene.fog.color : U.uHor.value;
+    U.uHor.value.copy(f);
+    const lum = 0.2126 * f.r + 0.7152 * f.g + 0.0722 * f.b;
+    const day = Math.min(1, Math.max(0, (lum - 0.02) / 0.25)); U.uDay.value = day * day * (3 - 2 * day);
+    // zenith: deep blue by day (tinted by the horizon colour for dusk scenes), navy at night
+    _a.setRGB(0.04, 0.2, 0.55).lerp(_b.copy(f), 0.12);           // linear-space day blue
+    _b.setRGB(0.004, 0.008, 0.03); U.uZen.value.copy(_b).lerp(_a, U.uDay.value);
+    U.uSun.value = Math.min(1.2, sun.intensity / 2.4);
+    U.uSunDir.value.copy(sun.position).sub(sun.target.position).normalize();
+    U.uSunCol.value.copy(sun.color);
+    U.uTime.value += dt || 0.016;
+    dome.position.copy(cam.position);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 2. SUN / SHADOW TUNING (re-applied on stage entry, restored on exit)
+   * ------------------------------------------------------------------ */
+  let sunBase = null, shadowBase = null;
+  function lightOn() {
+    sunBase = sun.color.clone();
+    if (!shadowBase) shadowBase = { w: sun.shadow.mapSize.x, h: sun.shadow.mapSize.y };
+    if (sun.shadow.mapSize.x !== cfg.shadowMap) { sun.shadow.mapSize.set(cfg.shadowMap, cfg.shadowMap); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  }
+  function lightOff() {
+    if (shadowBase && sun.shadow.mapSize.x !== shadowBase.w) { sun.shadow.mapSize.set(shadowBase.w, shadowBase.h); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+    sunBase = null;
+  }
+  const _w = new THREE.Color(cfg.warmSun);
+  function lightStep() { if (sunBase) sun.color.copy(sunBase).lerp(_w, cfg.warmMix * U.uDay.value); }
+
+  /* ------------------------------------------------------------------ *
+   * 3. CONTACT SHADOW under the player car
+   * ------------------------------------------------------------------ */
+  let blob = null, blobFor = null;
+  function blobTex() {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, 128, 256);
+    g.filter = 'blur(14px)'; g.fillStyle = '#fff';
+    g.beginPath(); g.roundRect ? g.roundRect(26, 34, 76, 188, 30) : g.rect(26, 34, 76, 188); g.fill();
+    g.filter = 'none';
+    const t = new THREE.CanvasTexture(c); return t;
+  }
+  function buildBlob() {
+    const m = new THREE.MeshBasicMaterial({ color: 0x000000, alphaMap: blobTex(), transparent: true, opacity: 0.62, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -10, fog: false });
+    blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), m);
+    blob.renderOrder = 3; blob.frustumCulled = false; blob.visible = false; scene.add(blob);
+  }
+  const _box = new THREE.Box3(), _sz = new THREE.Vector3();
+  function blobStep() {
+    const m = P && P.mesh; if (!m || !m.visible || (st !== 'race' && st !== 'crash' && st !== 'count')) { blob.visible = false; return; }
+    if (blobFor !== m.uuid) {            // measure the car once (in its own un-rotated frame)
+      const ry = m.rotation.y; m.rotation.y = 0; m.updateMatrixWorld(true); _box.setFromObject(m); _box.getSize(_sz); m.rotation.y = ry; blob._w = Math.max(1.6, _sz.x); blob._l = Math.max(3, _sz.z); blobFor = m.uuid;
+    }
+    blob.visible = true;
+    blob.position.set(m.position.x, 0.03, m.position.z); blob.rotation.y = m.rotation.y;
+    blob.scale.set(blob._w * 1.28, 1, blob._l * 1.12);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 4. SPEED-REACTIVE FOV + SPEED-LINE / VIGNETTE OVERLAY
+   * ------------------------------------------------------------------ */
+  const OV_F = [
+    'varying vec2 vUv;uniform float uS,uT,uAsp;',
+    'float h11(float n){return fract(sin(n*127.1)*43758.5453);}',
+    'void main(){',
+    ' vec2 p=(vUv-.5)*vec2(uAsp,1.);float r=length(p),a=atan(p.y,p.x);',
+    ' float seg=floor(a*70.),tt=floor(uT*16.+h11(seg)*5.);',
+    ' float n=h11(seg*3.1+tt*7.7),len=.35+.5*h11(seg+tt*1.3);',
+    ' float line=step(.9,n)*smoothstep(.28+.18*(1.-uS),.62,r)*(1.-smoothstep(.55+len*.35,1.05,r));',      // streaks live in the screen edges
+    ' float vig=smoothstep(.45,1.1,r);',
+    ' float al=clamp(line*uS*' + cfg.lineMax.toFixed(2) + '+vig*uS*' + cfg.vigMax.toFixed(2) + ',0.,1.);',
+    ' gl_FragColor=vec4(mix(vec3(.02,.03,.05),vec3(.95,.97,1.),line),al);',
+    '}'
+  ].join('\n');
+  const OU = { uS: { value: 0 }, uT: { value: 0 }, uAsp: { value: 1.7 } };
+  let ov = null, spd = 0;
+  function buildOverlay() {
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2));
+    const m = new THREE.ShaderMaterial({ uniforms: OU, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: OV_F, transparent: true, depthTest: false, depthWrite: false, fog: false });
+    ov = new THREE.Mesh(g, m); ov.renderOrder = 1000; ov.frustumCulled = false; ov.visible = false; scene.add(ov);
+  }
+  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const _sz2 = new THREE.Vector2();
+
+  let fovAdd = 0, fovSaved = 0;
+  function preRender() {
+    if (!TRK.on || !dome) return;
+    const racing = st === 'race' || st === 'crash';
+    const s = racing ? sm(cfg.fovV0, cfg.fovV1, P.v) : 0;
+    spd += (s - spd) * 0.12;                                      // smoothed 0..1 (no pop when braking / boosting)
+    fovAdd = cfg.fovBoost * spd * (document.body.classList.contains('ls') ? 0.9 : 1);
+    if (fovAdd > 0.01) { fovSaved = cam.fov; cam.fov += fovAdd; cam.updateProjectionMatrix(); } else fovAdd = 0;
+    ren.getSize(_sz2); OU.uAsp.value = _sz2.x / Math.max(1, _sz2.y); OU.uT.value += 0.016; OU.uS.value = spd;
+    ov.visible = spd > 0.02;
+    skyStep(0.016); lightStep(); blobStep();
+  }
+  function postRender() { if (fovAdd) { cam.fov = fovSaved; cam.updateProjectionMatrix(); fovAdd = 0; } }
+
+  const _render = ren.render.bind(ren);
+  ren.render = function (sc, c) {
+    if (sc === scene && c === cam && TRK.on) { preRender(); _render(sc, c); postRender(); } else _render(sc, c);
+  };
+
+  /* ---------- hooks ---------- */
+  TRK.hooks.on.push(() => {
+    if (!dome) { buildDome(); buildBlob(); buildOverlay(); }
+    dome.visible = true; blob.visible = true; lightOn();
+  });
+  TRK.hooks.off.push(() => { if (!dome) return; dome.visible = blob.visible = ov.visible = false; spd = 0; lightOff(); });
+  TRK.fx = { cfg, uniforms: U, overlay: OU };
+  if (TRK.on) { buildDome(); buildBlob(); buildOverlay(); dome.visible = blob.visible = true; lightOn(); }   // module loaded while a stage is active
 })();
 </script><script>/* ===== v4.84 yeni arayüz: üst bar, seviye (puan = 10.000/seviye), alt menü ===== */
 (function(){
@@ -6364,6 +6551,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.19',n:["Isınma Turu (Güneşli) haritasına da aynı geliştirme uygulandı: güzergah tablosu (yumuşak virajlar, hafif tepeler), PBR asfalt, otomatik kerb ve ok levhaları, sürekli bariyer, elektrik direkleri ve kablolar. Mevcut gerçekçi ağaçlar ve dağlar korundu.", "Adım 4 (Malezya + Isınma Turu gündüz): prosedürel gökyüzü ve bulutlar, sıcak güneş ışığı, 1536 px gölge, araç altı temas gölgesi, hıza bağlı FOV ve hız çizgileri / vinyet.", "Diğer haritalar değişmedi."]},
 {v:'v10.2.18',n:["Malezya etapları: rota tablosuna eğim (yokuş/iniş) ve biyom eklendi; sıkı virajlarda otomatik kırmızı-beyaz kerb ve sarı-siyah ok levhaları.", "Malezya asfaltı yenilendi: tane dokusu, lastik izleri, tozlu banket, alçak güneşte parlama.", "Malezya yol kenarı: sürekli W-profil bariyer, tel sarkmalı elektrik direkleri, palmiye, çam, mevsimlik ağaçlar, çalılar, uzak dağ katmanları ve üstel sis (hepsi InstancedMesh).", "Diğer haritalar değişmedi."]},
 {v:'v10.2.17',n:["Malezya kariyer haritası: 5 etabın hepsi gerçek bir güzergah tablosuna göre yeniden çizildi (KL kıvrımlı cadde, Langkawi uzun virajlar, Cameron dağ yolu ardışık dönemeçler, Penang keskin gece virajları, Petronas finali hızlı S virajlar).", "Diğer haritalar değişmedi."]},
 {v:'v10.2.16',n:['Isınma Turu ve Şehir Yarışı haritalarındaki otoban sapakları, neon oklar, portal ve bariyerler kaldırıldı; haritalar v10.2.13 haline döndü.', 'Şehir Yarışı yine orijinal gece şehir caddesinde yarışılır (3 tur × 2 km).']},
