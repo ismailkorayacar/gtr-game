@@ -3046,7 +3046,7 @@ if(live){if(fw){/* ileri: şerit mantığı — kısa dokunuş ≈ araç yarım 
  const hi=(window.__cBk&&window.__cBk())?0:Math.min(1,Math.max(0,(av-6)/4)),vT=s*13*(.5+.5*P.hd)*(1+.6*Math.max(0,Math.min(1,((P.ht||0)-.35)/.1)))*SG()/(1+Math.pow(av/150,2)),pT=Math.asin(Math.max(-.8,Math.min(.8,vT/Math.max(av,10))));
  if(isDR())P.psi+=(1-hi)*(P.v/2.7)*Math.tan(P.dl)*dt+hi*(pT-P.psi)*Math.min(1,dt*10);else{/* v10.1.2: düşük hızda ağır direksiyon — hıza bağlı dönüş hızı sınırı */const o=P.psi,ls=.45+.55*Math.max(0,Math.min(1,(av-6)/24)),pT2=Math.asin(Math.max(-.8,Math.min(.8,vT*ls/Math.max(av,10)))),q=Math.min(1,av/30);let dd=(1-hi)*(P.v/2.7)*Math.tan(P.dl)*dt+hi*(pT2-o)*Math.min(1,dt*(4+6*q));const cp=(.4+av*.05)*dt;dd=Math.max(-cp,Math.min(cp,dd));P.psi=o+dd}}else P.psi+=(P.v/2.7)*Math.tan(P.dl)*dt;
  if(P.psi>Math.PI)P.psi-=2*Math.PI;else if(P.psi<-Math.PI)P.psi+=2*Math.PI}
-P.vx+=(P.v*Math.sin(P.psi)-P.vx)*Math.min(1,dt*14)};if(v7_oilT>0)P.vx+=Math.sin(raceT*8)*27*Math.min(1,v7_oilT)*dt;{const fk=TH.key==='forest'?.5:1;if(skwT>0)P.vx+=Math.sin(raceT*9)*19.5*Math.min(1,skwT)*skwK*dt*fk;if(cvS>0)P.vx+=Math.sin(raceT*9)*19.5*.35*cvS*dt*fk}if(!isFinite(P.vx))P.vx=0;if(!isFinite(P.x))P.x=0;P.x+=P.vx*dt;P.z-=P.v*Math.cos(P.psi||0)*dt}
+P.vx+=(P.v*Math.sin(P.psi)-P.vx)*Math.min(1,dt*14)};if(v7_oilT>0)P.vx+=Math.sin(raceT*8)*27*Math.min(1,v7_oilT)*dt;{const fk=TH.key==='forest'?.5:1;if(skwT>0)P.vx+=Math.sin(raceT*9)*19.5*Math.min(1,skwT)*skwK*dt*fk;if(cvS>0)P.vx+=Math.sin(raceT*9)*19.5*.35*cvS*dt*fk}if(!isFinite(P.vx))P.vx=0;if(!isFinite(P.x))P.x=0;P.x+=P.vx*dt;{const _k=window.__cpk==null?.45:window.__cpk,_cd=(live&&st==='race'&&P.v>6&&_k>0)?Math.max(-7,Math.min(7,P.v*cd(P.z)*_k)):0;P.cdv=_cd;P.x+=_cd*dt}P.z-=P.v*Math.cos(P.psi||0)*dt}
  P._wl=Math.max(0,(P._wl||0)-dt);if(Math.abs(P.x)>LIM){const sg=Math.sign(P.x),fr=!(P._wl>0),hv=Math.abs(P.vx);if(fr&&hv>3){if(padT<=0)P.hp=Math.max(0,P.hp-hv*.3);shake=Math.max(shake,.3);puff(sg*(LIM+1.3),.8,P.z,0xffc040,8,8,.07,.4)}P._wl=.3;P.x=sg*LIM;if(P.v>=0){const ps=P.psi||0;if(sg*ps>0){if(fr&&hv>2.5){P.v*=1-.22*Math.min(1,Math.abs(Math.sin(ps))*1.5);P.psi=-ps*.25}else{P.psi=0;P.v*=1-.35*dt}}P.vx=P.v*Math.sin(P.psi||0)}else{P.vx=-P.vx*.3;P.psi=-(P.psi||0)*.3}}
  if(st==='crash'){P.yaw+=P.yr*dt;P.yr*=Math.pow(.4,dt)}else if(st!=='replay'&&st!=='win')P.yaw=-(P.psi||0)+(v7_oilT>0?Math.sin(raceT*8+1.5)*.105*Math.min(1,v7_oilT):0)+(TH.key==='forest'?.5:1)*((skwT>0?Math.sin(raceT*9+1.5)*.105*Math.min(1,skwT)*skwK:0)+(cvS>0?Math.sin(raceT*9+1.5)*.105*.35*cvS:0));if(isDR()&&st==='race')P.yaw+=drA;
  if(live&&st==='race'&&TH.key!=='forest')for(const s of v7_segs){if(P.z<s.z0+15&&P.z>s.z0-s.len-P.hl){const lc=LANES[s.l],d=P.x-lc,mn=1.75+P.hw+.1;if(Math.abs(d)<mn){const sg=Math.abs(d)>.9?Math.sign(d):(lc<0?1:lc>0?-1:(d>=0?1:-1));P.x+=(lc+sg*mn-P.x)*Math.min(1,dt*10);if(P.vx*sg<0)P.vx=0}}}
@@ -3062,7 +3062,7 @@ P.vx+=(P.v*Math.sin(P.psi)-P.vx)*Math.min(1,dt*14)};if(v7_oilT>0)P.vx+=Math.sin(
   k.g.position.set(k.x+cx(k.z),1.3+(uHs.value?HYf(k.z)-HYf(P.z):0)+Math.sin(raceT*3+k.z)*.12,k.z);k.g.userData.cap.rotation.y+=.06;k.g.userData.ring.rotation.z+=.06;k.g.userData.ring.scale.setScalar(1+Math.sin(raceT*5+k.z)*.1)});
  padStep(dt,live);try{txUpd(dt,live)}catch(e){if(!txUpd.e){txUpd.e=1;console.error(e)}if(TX&&TX.cin){if(TX.cin===1){TX.ph=2;TX.cin=0;TX.ct=-1;EV.t=TX.bud}else{TX.ph=4;TX.cin=0;startWin()}}}
  const all=[P,...traffic];if(st!=='replay'&&st!=='win')traffic.forEach(t=>{if(t.on)collide(P,t)});if(RR&&(st==='race'||st==='crash'))for(let i=0;i<rvs.length;i++)for(let j=i+1;j<rvs.length;j++)if(rvs[i].on&&rvs[j].on)collide(rvs[i],rvs[j]);if(RR&&TH.key!=='forest'&&(st==='race'||st==='crash'))for(const r of rvs)if(r.on)for(const t of traffic)if(!t.rv&&t.on&&Math.abs(t.z-r.z)<8&&Math.abs(t.x-r.x)<3)collide(r,t);
- all.forEach(o=>{if(o.on===false)return;const m=o.mesh;m.position.set(o.x+cx(o.z),0,o.z);m.rotation.y=o.yaw+Math.atan(cd(o.z));if(o===P)bodyTilt(dt);m.rotation.x=o===P?(uHs.value>1.5?drSl:gPit)+(P.pt||0):0;o.inner.rotation.z=o===P?(P.rl||0):0;o.wheels.forEach(w=>w.rotation.x-=o.v*dt/o.wr);if(o===P)carSteerVis(dt);dmgVis(o);if(o.rv)rvPose(o)});
+ all.forEach(o=>{if(o.on===false)return;const m=o.mesh;const hyo=uHs.value&&o!==P?HYf(o.z)-HYf(P.z):0;m.position.set(o.x+cx(o.z),hyo,o.z);m.rotation.y=o.yaw+Math.atan(cd(o.z))-(o===P&&st==='race'&&P.cdv?Math.atan(P.cdv/Math.max(8,P.v)):0);if(o===P)bodyTilt(dt);m.rotation.x=o===P?(uHs.value>1.5?drSl:gPit)+(P.pt||0):(uHs.value?Math.atan((HYf(o.z-2)-HYf(o.z+2))/4):0);o.inner.rotation.z=o===P?(P.rl||0):0;o.wheels.forEach(w=>w.rotation.x-=o.v*dt/o.wr);if(o===P)carSteerVis(dt);dmgVis(o);if(o.rv)rvPose(o)});
  flames.forEach(f=>{const k=boost?2.6:(live?.7:.2),kk=1;f.scale.set(1,k*kk*(.8+R()*.4),1);f.position.z=P.hl+.1+.8*k*kk;f.material.opacity=boost?.95:.6;f.material.color.set(boost?0x5fd0ff:0xff8a1a)});
  if(boost&&!isTM)puff(P.x,.5,P.z+P.hl+1,0x6fd4ff,1,1,.15,.3);try{nlFxStep(dt,!!boost&&!isTM)}catch(x){if(!nlFxStep.e){nlFxStep.e=1;console.warn('nitro fx',x)}}tmStep(dt,boost,live);
  if(st==='race'||st==='crash')rcd();const pz=P.z,tb=Math.round(pz/RL)*RL,bb=Math.round(pz/BL)*BL,lb=Math.round(pz/RL)*RL;
@@ -5772,14 +5772,23 @@ var pdG=false,pdB=false,pdH=false;
     const cfg = TRK.cfg, st = TRK.active, pz = P.z, per = st.period;
     const kl = cfg.kerbLen, k0 = Math.floor(-pz / kl) - Math.floor(cfg.behind / kl) - 1;
     let dK = false;
+    // kerb decision with hysteresis: a cell is "on" when its curvature passes the threshold AND it is part of a run of >= 3 cells
+    // within +-2 cells (removes isolated slabs); a single missing cell between two "on" cells is filled (no little gaps)
+    const raw = (kk) => { const zc = -(kk + 0.5) * kl, c = ccd(zc), u = (((-zc) % per) + per) % per, sg = segAt(st, u); return { a: Math.abs(c) * (sg ? sg.sharp : 1), s: c > 0 ? 1 : -1 }; };
+    const side = (R, thr) => {   // R = raw(k-2..k+2); returns +1 / -1 (inside side) or 0
+      const on = R.map(r => r.a >= thr);
+      if (!((on[2] || (on[1] && on[3])) && on.filter(Boolean).length >= 3)) return 0;
+      return on[2] ? R[2].s : (on[1] ? R[1].s : R[3].s);
+    };
     for (let k = k0; k < k0 + K.nK - 2; k++) {
       const i = ((k % K.nK) + K.nK) % K.nK;
       if (K.kCell[i] === k) continue;
       K.kCell[i] = k; dK = true;
-      const zc = -(k + 0.5) * kl, c = ccd(zc), u = (((-zc) % per) + per) % per, sg = segAt(st, u), mul = sg ? sg.sharp : 1, a = Math.abs(c) * mul;
+      const zc = -(k + 0.5) * kl, R = [raw(k - 2), raw(k - 1), raw(k), raw(k + 1), raw(k + 2)];
       let inL = false, inR = false;
-      if (a >= cfg.kerbK) { if (c > 0) inR = true; else inL = true; }              // inside edge
-      if (a >= cfg.kerbK * cfg.kerbOuterMul) { if (c > 0) inL = true; else inR = true; }  // outside edge on tight corners
+      const si = side(R, cfg.kerbK), so = side(R, cfg.kerbK * cfg.kerbOuterMul);
+      if (si > 0) inR = true; else if (si < 0) inL = true;               // inside edge
+      if (so > 0) inL = true; else if (so < 0) inR = true;               // outside edge on tight corners
       K.kL.setMatrixAt(i, inL ? K.m.makeTranslation(-cfg.edgeX, 0, zc) : K.z);
       K.kR.setMatrixAt(i, inR ? K.m.makeTranslation(cfg.edgeX, 0, zc) : K.z);
     }
@@ -6551,6 +6560,7 @@ setInterval(fit,250);addEventListener('resize',fit);addEventListener('orientatio
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:'v10.2.20',n:["Düzeltme: trafikteki ve rakip araçlar eğimli yolda havada ya da asfaltın içinde görünmüyor artık; araçlar yolun yüksekliğini ve eğimini takip ediyor.", "Düzeltme: yol kenarındaki kırmızı-beyaz kerb küçük parçalar halinde kopmuyor, kesintisiz şeritler oluşturuyor.", "Direksiyon: araç virajı kendi kendine dönmüyor; yol aracın altından kayıyor ve virajı sağ/sol ile kullanıcı alıyor (tüm modlar ve haritalar). Güç ayarı: window.__cpk (0 = kapalı)."]},
 {v:'v10.2.19',n:["Isınma Turu (Güneşli) haritasına da aynı geliştirme uygulandı: güzergah tablosu (yumuşak virajlar, hafif tepeler), PBR asfalt, otomatik kerb ve ok levhaları, sürekli bariyer, elektrik direkleri ve kablolar. Mevcut gerçekçi ağaçlar ve dağlar korundu.", "Adım 4 (Malezya + Isınma Turu gündüz): prosedürel gökyüzü ve bulutlar, sıcak güneş ışığı, 1536 px gölge, araç altı temas gölgesi, hıza bağlı FOV ve hız çizgileri / vinyet.", "Diğer haritalar değişmedi."]},
 {v:'v10.2.18',n:["Malezya etapları: rota tablosuna eğim (yokuş/iniş) ve biyom eklendi; sıkı virajlarda otomatik kırmızı-beyaz kerb ve sarı-siyah ok levhaları.", "Malezya asfaltı yenilendi: tane dokusu, lastik izleri, tozlu banket, alçak güneşte parlama.", "Malezya yol kenarı: sürekli W-profil bariyer, tel sarkmalı elektrik direkleri, palmiye, çam, mevsimlik ağaçlar, çalılar, uzak dağ katmanları ve üstel sis (hepsi InstancedMesh).", "Diğer haritalar değişmedi."]},
 {v:'v10.2.17',n:["Malezya kariyer haritası: 5 etabın hepsi gerçek bir güzergah tablosuna göre yeniden çizildi (KL kıvrımlı cadde, Langkawi uzun virajlar, Cameron dağ yolu ardışık dönemeçler, Penang keskin gece virajları, Petronas finali hızlı S virajlar).", "Diğer haritalar değişmedi."]},
