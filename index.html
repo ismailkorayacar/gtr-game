@@ -75,7 +75,7 @@ window.addEventListener('unhandledrejection',function(e){box('Hata: '+(e.reason&
 <script src="assets/hero.v101.js?h=087b4a12"></script>
 <script src="assets/lobv.v98.js?h=b53bef68"></script>
 
-<script src="js/game.js?b=26"></script>
+<script src="js/game.js?b=27"></script>
 
 
 <script>/* ===== v4.84 yeni arayüz: üst bar, seviye (puan = 10.000/seviye), alt menü ===== */
@@ -267,6 +267,7 @@ const _ef=evFinish;evFinish=function(win){const e=EV;const h=heroFor();const r=_
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:"v1.26",n:["PvE yarışlarında öndeki ve arkadaki rakibe kaç saniye olduğu üstte küçükçe görünür", "Sonuç ekranında rakiplerin gerçek bitiş süresi yazar"]},
 {v:"v1.25",n:["Geri vites: araç durunca frene 1 saniye basılı tut, tüm modlarda geri gider", "Yola Dön düğmesi: takılınca çıkar, basılı tutunca aracı yola koyar", "Ralli haritası netleşti: sis ve toz azaldı, ağaçlar tüm haritalarda dolgunlaştı", "PvE yarışlarında kaçıncı olduğun açıkça yazar; rekorlarda puan yerine sıra ve süre görünür", "Lobi yenilendi: son eklenen iki mod kartı, sağ altta günlük görevler"]},
 {v:"v1.24",n:["Yeni ralli aracı: Drevoran Rally. Yarış kaplaması, çatı hava girişi, arka kanat, kaput farları ve toprak lastiğiyle Ralli moduna eklendi", "Ralli - PvE’de üç rakip de aynı aracı kendi kaplaması ve numarasıyla kullanır"]},
 {v:"v1.23",n:["Yeni Ralli: orman içinde 5 km’lik toprak etap; 35 viraj, su geçişleri, çamurlu dere ve tepe atlayışları", "Ralli iki şekilde oynanır: Ralli - PvE’de 3 yapay zekâ rakibe karşı, Ralli - Solo’da süreye ve rekorlara karşı", "Düello kayıtları artık hesabında: telefon değişse de kaybolmaz", "Rekorlar ekranında kaydı olan oyuncunun yanındaki DÜELLO düğmesine bas, onun sürüşüne karşı yarış"]},
@@ -298,7 +299,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const vis=id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none'};
 /* canlı sürüm kontrolü: sunucudaki version.json daha yeniyse sayfa önbelleği atlanarak bir kez yenilenir */
 try{const pv=x=>(String(x).match(/\d+/g)||[]).map(Number),nw=(a,b)=>{for(let i=0;i<3;i++){const p=a[i]||0,q=b[i]||0;if(p!==q)return p>q}return false};
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>26))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>27))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
 /* önbellek temizliği: eski sürümlerden kalan küçük resim önbellekleri ve tarayıcı Cache Storage kayıtları silinir (kayıtlı ilerleme/ayarlara dokunulmaz) */
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/^th_tb/.test(k)&&!/^th_tb217_/.test(k))localStorage.removeItem(k)}}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(n=>caches.delete(n))).catch(()=>{})}catch(e){}
@@ -1222,6 +1223,6 @@ window.ssOpen=B.onclick;window.ssState=()=>SS;window.ssXp=xp;window.ssAdd=ssAdd;
 
 
 
-<link rel="stylesheet" href="css/nx.css?b=26">
-<script>window.NX_V="?b=26"</script><script src="js/nx.js?b=26"></script><script src="js/nx-garaj.js?b=26"></script><script src="js/nx-secim.js?b=26"></script><script src="js/nx-arayuz.js?b=26"></script><script src="js/nx-harita.js?b=26"></script><script src="js/nx-altmod.js?b=26"></script><script src="js/nx-duello.js?b=26"></script>
+<link rel="stylesheet" href="css/nx.css?b=27">
+<script>window.NX_V="?b=27"</script><script src="js/nx.js?b=27"></script><script src="js/nx-garaj.js?b=27"></script><script src="js/nx-secim.js?b=27"></script><script src="js/nx-arayuz.js?b=27"></script><script src="js/nx-harita.js?b=27"></script><script src="js/nx-altmod.js?b=27"></script><script src="js/nx-duello.js?b=27"></script>
 </body></html>

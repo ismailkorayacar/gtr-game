@@ -2300,9 +2300,9 @@ function fmtRT(s){s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+(s-m*60)
 function rrDone(w){if(RRX)return;const win=RRFIN>0||!!w;
  document.body.classList.remove('rp');$('rp').style.display='none';$('win').style.display='none';
  const rows=[{you:1,n:sel.name,c:CARS[sel.car][1],fin:win?RRFIN:null,z:P.z,dnf:!win}];
- rvs.forEach(t=>t.on&&rows.push({n:t.rn,c:t.rc,fin:t.fin,z:t.z,v:t.v}));
- rows.forEach(r=>{r.est=false;if(r.fin==null&&!r.dnf){r.fin=raceT+Math.max(0,r.z+FINISH)/Math.max(r.v||30,25);r.est=true}});
- rows.sort((a,b)=>{if(!!a.dnf!==!!b.dnf)return a.dnf?1:-1;if(!!a.est!==!!b.est)return a.est?1:-1;if(!a.est&&!b.est)return a.fin-b.fin;return a.z-b.z});
+ rvs.forEach(t=>t.on&&rows.push({n:t.rn,c:t.rc,fin:t.fin,z:t.z,v:t.v,e:t.fe}));
+ rows.forEach(r=>{r.est=false;if(r.fin==null&&!r.dnf){r.fin=r.e||raceT+Math.max(0,r.z+FINISH)/Math.max(r.v||30,25);r.est=true}});
+ rows.sort((a,b)=>{if(!!a.dnf!==!!b.dnf)return a.dnf?1:-1;if(!!a.est!==!!b.est)return a.est?1:-1;if(!a.est&&!b.est||a.e&&b.e)return a.fin-b.fin;return a.z-b.z});
  RRX=rows;const rank=rows.findIndex(r=>r.you)+1,PR=[2000,1000,500,0],prize=win?PR[rank-1]:0;
  coins+=prize;saveAcct();
  if(win){const cyc=EV.cyc,sc=(5-rank)*1000+Math.max(0,Math.round(300-RRFIN));evRecAdd(EV,sc,true,RRFIN);const b0=evBest(EV.id,cyc);if(sc>b0){try{localStorage.setItem('th_evb_'+EV.id,JSON.stringify({c:cyc,s:sc}))}catch(x){}}}
