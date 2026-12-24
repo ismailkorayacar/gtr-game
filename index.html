@@ -75,7 +75,7 @@ window.addEventListener('unhandledrejection',function(e){box('Hata: '+(e.reason&
 <script src="assets/hero.v101.js?h=087b4a12"></script>
 <script src="assets/lobv.v98.js?h=b53bef68"></script>
 
-<script src="js/game.js?b=27"></script>
+<script src="js/game.js?b=28"></script>
 
 
 <script>/* ===== v4.84 yeni arayüz: üst bar, seviye (puan = 10.000/seviye), alt menü ===== */
@@ -103,7 +103,7 @@ const I={
 const nv=$$('snv'),vis=id=>{const e=$$(id);return !!e&&getComputedStyle(e).display!=='none'};
 const home=()=>{show('cr',false);show('evs',false);show('pm',false);ovMode('home');show('ov',true);mark()};
 const out=f=>()=>{if(vis('cr')||vis('evs')||vis('pm')){show('cr',false);show('evs',false);show('pm',false);show('ov',true)}f()};
-[['home','LOBİ',()=>{if(vis('cr')||vis('evs')||vis('pm')||(vis('ov')&&$$('ov').dataset.m==='pre'))home()}],['oyn','OYNA',()=>{if(vis('pm'))return;if(vis('cr')){show('cr',false);show('ov',true)}if(vis('evs')){show('evs',false);show('ov',true)}$$('gop').click()}],['etk','ETKİNLİK',()=>{if(vis('evs'))return;if(vis('cr')){show('cr',false);show('ov',true)}$$('gop').click();fromPm=true;evGrp=null;show('pm',false);evList();show('evs',true)}],['gar','GARAJ',out(()=>$$('galb2').click())],['mrk','MARKET',out(()=>$$('shopb').click())]].forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=I[a[0]]+'<span>'+a[1]+'</span>';b.onclick=a[2];nv.appendChild(b)});
+[['home','LOBİ',()=>{if(vis('cr')||vis('evs')||vis('pm')||(vis('ov')&&$$('ov').dataset.m==='pre'))home()}],['oyn','OYNA',()=>{if(vis('pm'))return;if(vis('cr')){show('cr',false);show('ov',true)}if(vis('evs')){show('evs',false);show('ov',true)}$$('gop').click()}],['etk','ETKİNLİK',()=>{if(vis('evs')){if(evGrp){evGrp=null;fromPm=true;evList();sync()}return}if(vis('cr')){show('cr',false);show('ov',true)}$$('gop').click();fromPm=true;evGrp=null;show('pm',false);evList();show('evs',true)}],['gar','GARAJ',out(()=>$$('galb2').click())],['mrk','MAĞAZA',out(()=>$$('shopb').click())]].forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=I[a[0]]+'<span>'+a[1]+'</span>';b.onclick=a[2];nv.appendChild(b)});
 const OT=['res','galw'];
 function sync(){try{window.__lobChk&&window.__lobChk()}catch(e){}try{const se=$$('set'),ly=st==='menu';se.classList.toggle('lby',ly);se.classList.toggle('igs',!ly);se.style.setProperty('background','linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2)),url("'+A.hero.st+'") center 35%/cover no-repeat #0a0620','important')}catch(e){}try{const o=vis('ov'),c=vis('cr')||vis('evs'),pre=o&&$$('ov').dataset.m==='pre',oth=OT.some(vis)||(vis('set')&&st!=='menu');const pmv=vis('pm'),gv=vis('gal')&&!galEv&&!galCr,gt=vis('gal')&&!!(galEv||galCr)&&!cuOn,sub=['evd','evr','lb','shop','set','ms','ntf','qp'].some(vis),on=(o||c||pmv||gv||sub||gt)&&!oth&&!(window.__evrRes&&vis('evr')),nvOn=on&&!gt,b=document.body.classList;b.toggle('u2',on);b.toggle('u2n',nvOn);[...nv.children].forEach((x,i)=>x.classList.toggle('on',(pre||vis('set')||vis('ms')||vis('ntf')||vis('qp'))?false:gv?i===3:(vis('evd')||vis('evr'))?i===(evGrp?1:2):vis('shop')?i===4:(vis('lb')||vis('set'))?false:pmv?i===1:vis('evs')?i===(evGrp?1:2):c?i===1:i===0))}catch(e){}}
 try{const _s=show;show=function(){const r=_s.apply(this,arguments);sync();return r}}catch(e){}
@@ -267,6 +267,7 @@ const _ef=evFinish;evFinish=function(win){const e=EV;const h=heroFor();const r=_
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:"v1.27",n:["Mağaza düğmesi gezinme çubuğuna geri geldi", "Mod sayfalarındayken Etkinlik düğmesi artık çalışıyor"]},
 {v:"v1.26",n:["PvE yarışlarında öndeki ve arkadaki rakibe kaç saniye olduğu üstte küçükçe görünür", "Sonuç ekranında rakiplerin gerçek bitiş süresi yazar"]},
 {v:"v1.25",n:["Geri vites: araç durunca frene 1 saniye basılı tut, tüm modlarda geri gider", "Yola Dön düğmesi: takılınca çıkar, basılı tutunca aracı yola koyar", "Ralli haritası netleşti: sis ve toz azaldı, ağaçlar tüm haritalarda dolgunlaştı", "PvE yarışlarında kaçıncı olduğun açıkça yazar; rekorlarda puan yerine sıra ve süre görünür", "Lobi yenilendi: son eklenen iki mod kartı, sağ altta günlük görevler"]},
 {v:"v1.24",n:["Yeni ralli aracı: Drevoran Rally. Yarış kaplaması, çatı hava girişi, arka kanat, kaput farları ve toprak lastiğiyle Ralli moduna eklendi", "Ralli - PvE’de üç rakip de aynı aracı kendi kaplaması ve numarasıyla kullanır"]},
@@ -299,7 +300,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const vis=id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none'};
 /* canlı sürüm kontrolü: sunucudaki version.json daha yeniyse sayfa önbelleği atlanarak bir kez yenilenir */
 try{const pv=x=>(String(x).match(/\d+/g)||[]).map(Number),nw=(a,b)=>{for(let i=0;i<3;i++){const p=a[i]||0,q=b[i]||0;if(p!==q)return p>q}return false};
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>27))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>28))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
 /* önbellek temizliği: eski sürümlerden kalan küçük resim önbellekleri ve tarayıcı Cache Storage kayıtları silinir (kayıtlı ilerleme/ayarlara dokunulmaz) */
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/^th_tb/.test(k)&&!/^th_tb217_/.test(k))localStorage.removeItem(k)}}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(n=>caches.delete(n))).catch(()=>{})}catch(e){}
@@ -1223,6 +1224,6 @@ window.ssOpen=B.onclick;window.ssState=()=>SS;window.ssXp=xp;window.ssAdd=ssAdd;
 
 
 
-<link rel="stylesheet" href="css/nx.css?b=27">
-<script>window.NX_V="?b=27"</script><script src="js/nx.js?b=27"></script><script src="js/nx-garaj.js?b=27"></script><script src="js/nx-secim.js?b=27"></script><script src="js/nx-arayuz.js?b=27"></script><script src="js/nx-harita.js?b=27"></script><script src="js/nx-altmod.js?b=27"></script><script src="js/nx-duello.js?b=27"></script>
+<link rel="stylesheet" href="css/nx.css?b=28">
+<script>window.NX_V="?b=28"</script><script src="js/nx.js?b=28"></script><script src="js/nx-garaj.js?b=28"></script><script src="js/nx-secim.js?b=28"></script><script src="js/nx-arayuz.js?b=28"></script><script src="js/nx-harita.js?b=28"></script><script src="js/nx-altmod.js?b=28"></script><script src="js/nx-duello.js?b=28"></script>
 </body></html>

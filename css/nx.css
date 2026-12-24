@@ -210,3 +210,7 @@ body.nxr #res#res #rsub{align-self:flex-start!important;width:auto!important;tex
  #lbt .lt.ev b{font-size:16px}
 }
 .evdr{display:flex;align-items:center;gap:10px;font:900 15px/1 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}.evdr em{font:italic 900 14px/1 system-ui;min-width:30px;padding:5px 8px;text-align:center;border-radius:8px;background:rgba(255,255,255,.14);color:#fff}.evdr em.b1{background:linear-gradient(180deg,#ffe066,#ffb300);color:#3a2200}
+
+/* v1.27: mağaza alt gezinmede */
+#snv button:nth-child(5){display:flex!important}
+@media (orientation:landscape) and (max-height:420px){#snv{gap:4px!important;padding:6px!important}#snv button{padding:7px 0 6px!important}}
