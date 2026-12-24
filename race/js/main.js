@@ -41,7 +41,7 @@ async function boot() {
   /* ---- fizik (sabit adım) ---- */
   const ORC = { note, get damage() { return damage; } };
   function step(dt) {
-    if (OFR) { const q = OR.step(S, ORC, dt, IN); if (q) kuyruk(dt, q.run, q.N, q.hb, q.br, q.thr); return; }
+    if (OFR) { const q = OR.step(S, ORC, dt, IN); if (q && AG.L.length) AG.step(dt, S, q.run, AGK); if (q) kuyruk(dt, q.run, q.N, q.hb, q.br, q.thr); return; }
     const run = G.st === 'race', fin = G.st === 'fin'; let st = run ? IN.st * (CFG.sens || 1) : 0, br = run ? IN.b : 0, hb = run ? IN.h : 0, thr = run && !br && (IN.g || G.ag) ? 1 : 0; if (G.auto) { [st, br, hb, thr] = G.auto(S); }
     if (fin) { const N = S.N, e = Math.sin(N.th - S.vd) - N.d * .03; S.vd += clamp(e * 2.2, -1, 1) * dt; S.be *= Math.exp(-dt * 3); S.dr = 0; br = S.v > 13 && ROAD.FIN + 78 - N.s < 60 ? 1 : 0; thr = 0; if (N.s > ROAD.FIN + 104) S.v = Math.max(0, S.v - 16 * dt); }
     if (S.nit && (!thr || br || S.nos <= 0 || fin)) S.nit = 0; if (S.nit) S.nos = Math.max(0, S.nos - dt / 7); if (S.mgT > 0) S.mgT = Math.max(0, S.mgT - dt);
