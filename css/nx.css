@@ -183,3 +183,30 @@ body.nxr #res#res #rsub{align-self:flex-start!important;width:auto!important;tex
 #evd#evd .d2h{position:relative!important;margin-left:54px!important;overflow:visible!important}
 #evd#evd .d2h>.e2bk{position:absolute!important;left:-58px;top:50%;width:42px!important;height:42px!important;margin:-21px 0 0!important;padding:0 0 3px!important;transform:none!important;border-radius:12px!important;font:400 26px/1 system-ui!important;z-index:3;display:inline-flex;align-items:center;justify-content:center}
 #res#res .rpb::before{width:1.13em!important;height:1.13em!important}
+
+/* v1.25: hızlı oyun kalktı; lobide iki etkinlik kartı, günlük görevler sağ altta, sezon kartı ötekilerle aynı */
+#snv button:nth-child(3){margin:0!important}
+#ssb{border-radius:12px!important;border:2px solid #ffc24a!important;transform:skewX(-3deg);isolation:isolate;transition:transform .12s,filter .12s;box-shadow:0 0 0 1px rgba(8,4,30,.6),0 6px 16px rgba(0,0,0,.45)!important}
+#ssb:active{transform:skewX(-3deg) scale(.97);filter:brightness(1.15)}
+#ssb::before{display:none}
+#ssb::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,3,26,0) 38%,rgba(6,3,26,.88) 100%)}
+#ssb>*{transform:skewX(3deg)}
+#ssb .lti{position:absolute;left:-6%;right:-6%;top:0;bottom:0;z-index:-2;background:center/cover no-repeat}
+#ssb .a,#lbt #ssb .a{left:9px;top:8px;padding:3px 10px 3px 9px;border-radius:6px;font:italic 900 12px/1 system-ui;letter-spacing:.8px;text-decoration:none;animation:none;box-shadow:0 2px 0 #a86c00}
+#ssb .a::after{display:none}
+#ssb .sn,#lbt #ssb .sn{position:absolute;left:11px;right:84px;bottom:24px;font:italic 900 18px/1.02 'Arial Black',Impact,system-ui;text-transform:uppercase;letter-spacing:.3px;text-shadow:0 2px 6px #000,0 0 10px rgba(0,0,0,.7)}
+#ssb .tm,#lbt #ssb .tm{left:11px;bottom:7px;font:800 11px/1 system-ui;color:#ffe9a8;letter-spacing:.3px;text-shadow:0 1px 4px #000}
+#ssb .ltd{right:6px;top:6px}
+#lbt .lt.ev s{display:none}
+@media (orientation:landscape){
+ #lbt #ssb .sn{right:70px;font-size:14px}
+ #lbt .lt.ev2{position:relative!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;grid-column:1!important;grid-row:2!important}
+ #lbt .lt.dly{grid-column:2!important;grid-row:2!important}
+}
+@media (orientation:portrait){
+ #lbt{grid-template-columns:1fr 1fr!important}
+ #lbt .lt.ev2{grid-column:2!important;grid-row:1!important}
+ #lbt .lt.dly{grid-column:1/-1!important}
+ #lbt .lt.ev b{font-size:16px}
+}
+.evdr{display:flex;align-items:center;gap:10px;font:900 15px/1 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}.evdr em{font:italic 900 14px/1 system-ui;min-width:30px;padding:5px 8px;text-align:center;border-radius:8px;background:rgba(255,255,255,.14);color:#fff}.evdr em.b1{background:linear-gradient(180deg,#ffe066,#ffb300);color:#3a2200}

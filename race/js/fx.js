@@ -29,8 +29,8 @@ function buildPost(R) {
     vec4 T(vec2 q){return texture2D(t,clamp(q*K,vec2(0.),M));}
     vec3 ok(vec3 c){return (c.r>=0.&&c.g>=0.&&c.b>=0.)?min(c,vec3(60.)):vec3(0.);}
     vec3 aces(vec3 c){const mat3 A=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777),B=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602);c=A*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);return clamp(B*c,0.,1.);}
-    void main(){vec2 d=u-uC;float r=length(d*vec2(1.,.8));float k=uSp*smoothstep(.22,.85,r);vec3 c;if(k>.002){vec3 s=vec3(0.);float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);for(int i=0;i<7;i++)s+=ok(T(u-d*k*.10*(float(i)+n)/7.).rgb);c=s/7.;}else c=T(u).rgb;c=ok(c);
-      float ca=(.0010+.0022*k)*r;c.r=mix(c.r,T(u-d*ca*2.).r,.8*step(.25,r));c.b=mix(c.b,T(u+d*ca*2.).b,.8*step(.25,r));
+    void main(){vec2 d=u-uC;float r=length(d*vec2(1.,.8));float k=uSp*.55*smoothstep(.40,.95,r);vec3 c;if(k>.002){vec3 s=vec3(0.);float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);for(int i=0;i<7;i++)s+=ok(T(u-d*k*.10*(float(i)+n)/7.).rgb);c=s/7.;}else c=T(u).rgb;c=ok(c);
+      float ca=(.0003+.0012*k)*r;c.r=mix(c.r,T(u-d*ca*2.).r,.8*step(.25,r));c.b=mix(c.b,T(u+d*ca*2.).b,.8*step(.25,r));
       c+=texture2D(b,u).rgb*mix(.16,.05,uDy);c*=uE;c=aces(c*1.35);float l=dot(c,vec3(.25,.65,.1));c=mix(c,c*vec3(.90,1.0,1.13),(1.-smoothstep(0.,.45,l))*.65*(1.-uDy));c=mix(vec3(l),c,1.10+.08*uDy);c=mix(c,c*c*(3.-2.*c),.22);
       vec2 q=(u-.5)*vec2(min(uA,1.8)/1.7,1.);c*=1.-mix(.62,.30,uDy)*smoothstep(.36,.98,length(q));c=mix(c,vec3(1.),uFl);c=mix(c*12.92,1.055*pow(max(c,vec3(.0031308)),vec3(1./2.4))-.055,step(.0031308,c));
       float g=fract(sin(dot(gl_FragCoord.xy+uT*61.,vec2(12.9898,78.233)))*43758.5453)-.5;c+=g*.016;gl_FragColor=vec4(c,1.);}`);

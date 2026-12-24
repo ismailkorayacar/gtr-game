@@ -3,7 +3,7 @@
   const TON = { karacam: '#6fb4ff', akdag: '#a9e4ff', vadi: '#a6e06a', sisli: '#c3d3da', ralli: '#9ad97a', kizil: '#ff9a52', gece: '#a99aff', festival: '#ff7fd0', tunel: '#5fd8ff', col: '#ffb45a' }, HAVA = { akdag: 'KARLI GECE', vadi: 'GÜNEŞLİ', kizil: 'AKŞAMÜSTÜ', karacam: 'YAĞMURLU GECE', gece: 'AÇIK GECE', festival: 'NEON GECE', tunel: 'NEON IŞIKLAR', col: 'ÇÖL GÜNEŞİ', sisli: 'YOĞUN SİS', ralli: 'ORMAN GÜNEŞİ' };
   const IMG = { vadi: ['wu', 'kr', 'sp', 'mp'], karacam: ['ta'], sisli: ['rg'], kizil: ['ci'], akdag: ['wr', 'sr'], gece: ['pv'] };
   const el = (t, c, h) => { const d = document.createElement(t); if (c) d.className = c; if (h != null) d.innerHTML = h; return d; }, sakin = matchMedia('(prefers-reduced-motion:reduce)'), TR = s => String(s).toLocaleUpperCase('tr'), SAAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.600" r="7.400"/><path d="M12 9.600v4l2.700 1.700M9.600 2.800h4.800"/></svg>';
-  const eniyi = e => { if (isTE(e)) { const t = evBestT(e.id); return t ? fmtRT(t) : '—'; } const b = evBest(e.id, evCyc(e).n); return b ? Math.floor(b).toLocaleString('tr') : '—'; };
+  const eniyi = e => { if (isTE(e)) { const t = evBestT(e.id); return t ? fmtRT(t) : '—'; } const b = evBest(e.id, evCyc(e).n); if (b && PVE.includes(e.id)) return DRC(b) + '.'; return b ? Math.floor(b).toLocaleString('tr') : '—'; };
   /* pist çizgisi motorun yol verisinden; açılışta start'tan finişe çizilir */
   const pist = (cv, k) => {
     const R = NX_PATH(k.id, k.km, k.laps); if (!R) return; let P = null, W = 0, H = 0, g = null;
@@ -33,7 +33,7 @@
   /* etkinlikler ve alt modlar */
   const evK = i => { const e = EVS[i], g = evGOf(e.id), pve = /^(hr|fs|mi|rp)$/.test(e.id); return { id: e.id, km: e.km, laps: e.laps, ad: e.nm, loc: e.loc, img: evHero(e), ds: e.ds, ru: e.ru, bitis: g ? 0 : evCyc(e).end, yeni: (!g || e.id === 'rp') && e.id === EVNEW, kilit: e.soon ? 'YAKINDA' : '',
     etiket: e.id === 'or' ? 'ATLAYIŞ · SU GEÇİŞİ' : e.id === 'rp' ? 'YAPAY ZEKÂ · 3 RAKİP' : e.id === 'rg' ? 'SÜREYE KARŞI · DÜELLO' : e.soon ? 'HARİTASI HAZIRLANIYOR' : e.car ? TR(crCarName(e.car)) + ' İLE' : e.max && e.max < 999 ? 'EN FAZLA ' + e.max + ' KM/S' : e.ta ? 'KONTROL NOKTALI' : e.drift ? 'TRAFİKSİZ' : pve ? '3 RAKİP' : 'TRAFİKLİ',
-    bilgi: [[e.id === 'tn' ? 'Sınırsız' : e.laps ? e.laps + ' × ' + e.lk + ' km' : Math.min(10, e.km) + ' km', e.laps ? 'TUR' : 'MESAFE'], ...(e.soon ? [] : [[eniyi(e), isTE(e) ? 'EN İYİ SÜRE' : pve ? 'EN İYİ SKOR' : 'EN İYİ PUAN']]), [COIN + e.reward.toLocaleString('tr'), 'ÖDÜL']], ile: () => evOpen(i) }; };
+    bilgi: [[e.id === 'tn' ? 'Sınırsız' : e.laps ? e.laps + ' × ' + e.lk + ' km' : Math.min(10, e.km) + ' km', e.laps ? 'TUR' : 'MESAFE'], ...(e.soon ? [] : [[eniyi(e), isTE(e) ? 'EN İYİ SÜRE' : pve ? 'EN İYİ SIRA' : 'EN İYİ PUAN']]), [COIN + e.reward.toLocaleString('tr'), 'ÖDÜL']], ile: () => evOpen(i) }; };
   g3Det = i => pencere(evK(i));
   /* araç seçme ekranındaki DETAYLAR da aynı pencereyi açar */
   document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('#evd button'); if (!b || b.textContent.trim() !== 'DETAYLAR') return; ev.stopImmediatePropagation(); ev.preventDefault(); pencere(evK(evSel), true); }, true);

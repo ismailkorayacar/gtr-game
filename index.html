@@ -75,7 +75,7 @@ window.addEventListener('unhandledrejection',function(e){box('Hata: '+(e.reason&
 <script src="assets/hero.v101.js?h=087b4a12"></script>
 <script src="assets/lobv.v98.js?h=b53bef68"></script>
 
-<script src="js/game.js?b=25"></script>
+<script src="js/game.js?b=26"></script>
 
 
 <script>/* ===== v4.84 yeni arayüz: üst bar, seviye (puan = 10.000/seviye), alt menü ===== */
@@ -267,6 +267,7 @@ const _ef=evFinish;evFinish=function(win){const e=EV;const h=heroFor();const r=_
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:"v1.25",n:["Geri vites: araç durunca frene 1 saniye basılı tut, tüm modlarda geri gider", "Yola Dön düğmesi: takılınca çıkar, basılı tutunca aracı yola koyar", "Ralli haritası netleşti: sis ve toz azaldı, ağaçlar tüm haritalarda dolgunlaştı", "PvE yarışlarında kaçıncı olduğun açıkça yazar; rekorlarda puan yerine sıra ve süre görünür", "Lobi yenilendi: son eklenen iki mod kartı, sağ altta günlük görevler"]},
 {v:"v1.24",n:["Yeni ralli aracı: Drevoran Rally. Yarış kaplaması, çatı hava girişi, arka kanat, kaput farları ve toprak lastiğiyle Ralli moduna eklendi", "Ralli - PvE’de üç rakip de aynı aracı kendi kaplaması ve numarasıyla kullanır"]},
 {v:"v1.23",n:["Yeni Ralli: orman içinde 5 km’lik toprak etap; 35 viraj, su geçişleri, çamurlu dere ve tepe atlayışları", "Ralli iki şekilde oynanır: Ralli - PvE’de 3 yapay zekâ rakibe karşı, Ralli - Solo’da süreye ve rekorlara karşı", "Düello kayıtları artık hesabında: telefon değişse de kaybolmaz", "Rekorlar ekranında kaydı olan oyuncunun yanındaki DÜELLO düğmesine bas, onun sürüşüne karşı yarış"]},
 {v:"v1.22",n:["Düello: en iyi sürüşün kaydediliyor ve sonraki yarışta yarı saydam rakip olarak yanında sürüyor", "Arkadaşını düelloya çağır: bağlantıyı gönder, senin sürüşüne karşı yarışsın", "Yarışta rakibinle aranızdaki fark saniye olarak görünüyor, bitişte sonucu yazıyor", "Kısaltma yerine her yerde Grand Traffic Racing adı kullanılıyor"]},
@@ -297,7 +298,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const vis=id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none'};
 /* canlı sürüm kontrolü: sunucudaki version.json daha yeniyse sayfa önbelleği atlanarak bir kez yenilenir */
 try{const pv=x=>(String(x).match(/\d+/g)||[]).map(Number),nw=(a,b)=>{for(let i=0;i<3;i++){const p=a[i]||0,q=b[i]||0;if(p!==q)return p>q}return false};
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>25))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>26))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
 /* önbellek temizliği: eski sürümlerden kalan küçük resim önbellekleri ve tarayıcı Cache Storage kayıtları silinir (kayıtlı ilerleme/ayarlara dokunulmaz) */
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/^th_tb/.test(k)&&!/^th_tb217_/.test(k))localStorage.removeItem(k)}}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(n=>caches.delete(n))).catch(()=>{})}catch(e){}
@@ -1126,22 +1127,21 @@ const w=document.createElement('div');w.id='lbt';w.className='hom';
 w.innerHTML='<button class="lt ev" type="button"><i class="lti"></i><u class="ltn">YENİ</u><s></s><b></b><span class="ltt">◷ <em></em></span></button>'
  +'<button class="lt dly" type="button"><i class="lti"></i><u class="ltd"></u><b>GÜNLÜK GÖREVLER</b><s></s><div class="dls"></div></button>'
  +'<button class="lt mkt" type="button"><i class="lti"></i><s></s><b>MARKET</b></button>'
- +'<button class="lt car" type="button"><i class="lti"></i><s></s><b>ARACI GELİŞTİR</b></button>';
+ +'<button class="lt ev ev2" type="button"><i class="lti"></i><u class="ltn">YENİ</u><s></s><b></b><span class="ltt">◷ <em></em></span></button>';
 ov.appendChild(w);
 const q=s=>w.querySelector(s);
 const nwI=()=>{const k=EVS.findIndex(e=>e.id===EVNEW);return k<0?EVS.length-1:k};
-let k0={};const bgSet=(el,u,key)=>{if(!u||k0[key]===u)return;k0[key]=u;el.style.backgroundImage='url("'+u+'")'};
+const nw2=()=>Math.max(0,EVS.findIndex(e=>e.id===EVNEW2));let k0={};const bgSet=(el,u,key)=>{if(!u||k0[key]===u)return;k0[key]=u;el.style.backgroundImage='url("'+u+'")'};
 const upd=()=>{try{
  const i=nwI(),e=EVS[i];
  bgSet(q('.ev .lti'),evHero(e),'ev');q('.ev b').textContent=e.nm;q('.ev em').textContent=evFmtDH(evCyc(e).end-Date.now());
- bgSet(q('.mkt .lti'),A.hero.mp,'mkt');bgSet(q('.dly .lti'),A.hero.sr,'dly');
+ {const f=EVS[nw2()];bgSet(q('.ev2 .lti'),evHero(f),'ev2');q('.ev2 b').textContent=f.nm;q('.ev2 em').textContent=evFmtDH(evCyc(f).end-Date.now())}bgSet(q('.mkt .lti'),A.hero.mp,'mkt');bgSet(q('.dly .lti'),A.hero.sr,'dly');
  try{msCheck()}catch(x){}
  {const h=((ms&&ms.list)||[]).slice(0,3).map(m=>{const pc=Math.min(100,Math.round(m.p/m.n*100));return '<div class="dr'+(m.c?' dn':'')+'"><span>'+m.tx+'</span><em>'+(m.c?'✓':Math.min(m.p,m.n)+'/'+m.n)+'</em><i><u style="width:'+pc+'%"></u></i></div>'}).join('');if(h!==k0.dl){k0.dl=h;q('.dly .dls').innerHTML=h}}
- const g=document.querySelector('#galb .gt');if(g){const u=getComputedStyle(g).backgroundImage;if(u&&u!=='none'&&k0.car!==u){k0.car=u;q('.car .lti').style.backgroundImage=u}}
  q('.dly').classList.toggle('dot',$$('evb').classList.contains('dot'));
 }catch(x){}};
-q('.ev').onclick=()=>{const i=nwI();try{$$('snv').children[2].click()}catch(x){}setTimeout(()=>{try{evFeat=i;evOpen(i)}catch(x){console.error(x)}},0)};
-q('.car').onclick=()=>$$('galb').click();
+const git=i=>{try{$$('snv').children[2].click()}catch(x){}setTimeout(()=>{try{evFeat=i;evOpen(i)}catch(x){console.error(x)}},0)};q('.ev').onclick=()=>git(nwI());
+q('.ev2').onclick=()=>git(nw2());
 q('.dly').onclick=()=>$$('evb').click();
 q('.mkt').onclick=()=>$$('shopb').click();
 upd();setInterval(upd,1000);
@@ -1201,18 +1201,18 @@ function render(){roll();const c=cur(),S=SN[c%SN.length],w=wkNow(),L=lv();
  n.querySelectorAll('.stc.ok').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(SS.tcl.includes(i))return;SS.tcl.push(i);coins+=rew(i);saveAcct();sv();sfx('coin');render();dotU()});
  const b=$$('ssall');if(b)b.onclick=()=>{let g=0;for(let i=1;i<=lv();i++)if(!SS.tcl.includes(i)){SS.tcl.push(i);g+=rew(i)}coins+=g;saveAcct();sv();sfx('coin');render();dotU()};
  if(sl>=0)n.scrollLeft=sl;else{const e=n.querySelector('.stc.ok')||n.querySelector('.stc.cur')||n.querySelector('.stc');if(e)n.scrollLeft=Math.max(0,e.offsetLeft-n.offsetLeft-12)}}
-const B=document.createElement('button');B.id='ssb';B.type='button';ov.appendChild(B);
-B.innerHTML='<span class="a"></span><span class="tm"></span><div class="rg"><svg viewBox="0 0 64 64"><defs><linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06bff"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs><circle class="t" cx="32" cy="32" r="26"/><circle class="f" cx="32" cy="32" r="26" stroke-dasharray="0 164"/></svg><span class="pv"></span></div><i class="ltd"></i>';
+const B=document.createElement('button');B.id='ssb';B.type='button';B.className='lt';ov.appendChild(B);
+B.innerHTML='<i class="lti"></i><u class="ltn a"></u><b class="sn"></b><span class="tm ltt"></span><div class="rg"><svg viewBox="0 0 64 64"><defs><linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06bff"/><stop offset="1" stop-color="#ffd24a"/></linearGradient></defs><circle class="t" cx="32" cy="32" r="26"/><circle class="f" cx="32" cy="32" r="26" stroke-dasharray="0 164"/></svg><span class="pv"></span></div><i class="ltd"></i>';
 const q=s=>B.querySelector(s);let bk='';
 function dotU(){try{B.classList.toggle('dot',claimable()>0)}catch(e){}}
-function ban(){try{roll();const c=cur(),S=SN[c%SN.length],u=hero(S.h),pc=Math.min(100,Math.floor(SS.xp/(TIERS*XPT)*100));if(bk!==u){bk=u;B.style.backgroundImage='url("'+u+'")'}
- q('.a').textContent='SEZON '+(c+1);q('.tm').textContent='◷ '+left(endT(c)-Date.now());q('.pv').textContent='%'+pc;q('.f').setAttribute('stroke-dasharray',(pc*1.634).toFixed(1)+' 164');dotU();
+function ban(){try{roll();const c=cur(),S=SN[c%SN.length],u=hero(S.h),pc=Math.min(100,Math.floor(SS.xp/(TIERS*XPT)*100));if(bk!==u){bk=u;q('.lti').style.backgroundImage='url("'+u+'")'}
+ q('.a').textContent='SEZON '+(c+1);q('.sn').textContent=S.n;q('.tm').textContent='◷ '+left(endT(c)-Date.now());q('.pv').textContent='%'+pc;q('.f').setAttribute('stroke-dasharray',(pc*1.634).toFixed(1)+' 164');dotU();
  const t=$$('lbt');if(!t||getComputedStyle(t).display==='none'||ov.style.display==='none'){B.style.display='none';return}
  if(innerWidth>innerHeight){if(B.parentNode!==t)t.appendChild(B);['left','top','width','height','display'].forEach(k=>B.style[k]='');return}
  if(B.parentNode!==ov)ov.appendChild(B);
  const e=t.querySelector('.lt.ev');if(!e){B.style.display='none';return}
- const r=e.getBoundingClientRect(),o=ov.getBoundingClientRect();if(r.height<20){B.style.display='none';return}
- B.style.display='block';B.style.left=(r.left-o.left)+'px';B.style.width=r.width+'px';B.style.height=r.height+'px';B.style.top=(r.top-o.top-r.height-8)+'px'}catch(e){}}
+ const r=e.getBoundingClientRect(),o=ov.getBoundingClientRect(),w=t.getBoundingClientRect();if(r.height<20){B.style.display='none';return}
+ B.style.display='block';B.style.left=(w.left-o.left)+'px';B.style.width=w.width+'px';B.style.height=r.height+'px';B.style.top=(r.top-o.top-r.height-8)+'px'}catch(e){}}
 B.onclick=()=>{$$('ssn').style.display='flex';document.body.classList.add('ui');render()};
 $$('ssback').onclick=()=>{$$('ssn').style.display='none';dotU()};
 setInterval(ban,500);ban();
@@ -1221,60 +1221,7 @@ window.ssOpen=B.onclick;window.ssState=()=>SS;window.ssXp=xp;window.ssAdd=ssAdd;
 </script>
 
 
-<script>/* ===== v9.98 alt gezinme + hızlı oyun ===== */
-(function(){try{
-const $$=id=>document.getElementById(id),vis=id=>{const e=$$(id);return !!e&&getComputedStyle(e).display!=='none'};
-/* hızlı oyun ekranı */
-const qp=document.createElement('div');qp.id='qp';qp.className='scr gd';
-qp.innerHTML='<button class="qbk" id="qpback" type="button" aria-label="Geri">‹</button><div class="qph"><small>RASTGELE</small><b>HIZLI OYUN</b></div><div class="qpr"><div class="qpt"></div><i class="qpm"></i></div>';
-document.body.appendChild(qp);
-const q=s=>qp.querySelector(s),trk=q('.qpt'),vp=q('.qpr');
-const L=6;let IT=[],cards=[],busy=false,cur=-1,last=-1,raf=0,win=-1,TK=0;
-const goEv=i=>{show('qp',false);evSel=i;galEv=null;fromPm=false;evGrp=null;const e=EVS[i];
- try{if(!e.car&&!(isOwned(sel.car)&&evOK(sel.car,e))){const c=ownedList().find(x=>evOK(x,e));if(c!=null){sel.car=c;try{setCar()}catch(x){}}else{evList();show('evs',true);evOpen(i);return}}}catch(x){console.error(x)}
- evStart()};
-const build=()=>{
- const m={wu:A.hero.wu,or:A.hero.or,sr:A.hero.sr,ct:A.hero.ci,sp:A.hero.sp,ra:A.hero.rg};
- IT=[];document.querySelectorAll('#pml .pmc').forEach(b=>{const k=b.dataset.k;if(!m[k])return;
-  const go=k==='wu'?()=>{show('qp',false);plMode='wu';startRace()}:()=>{const ids=(EVG[k]&&EVG[k].ids)||[],id=ids[Math.floor(Math.random()*ids.length)],i=EVS.findIndex(e=>e.id===id);if(i>=0)goEv(i);else{show('qp',false);b.click()}};
-  IT.push({n:(b.querySelector('.pmt b').textContent||'').replace(/\s+/g,' ').trim(),img:m[k],go})});
- EVS.forEach((e,i)=>{if(e.soon||EVGI.includes(e.id))return;IT.push({n:e.nm,img:evHero(e),go:()=>goEv(i)})});
- trk.innerHTML='';cards=[];for(let l=0;l<L;l++)IT.forEach(it=>{const d=document.createElement('div');d.className='qc2';d.style.backgroundImage='url("'+it.img+'")';d.innerHTML='<b></b>';d.firstChild.textContent=it.n;trk.appendChild(d);cards.push(d)})};
-const geo=()=>{const c=cards[0],cw=c.offsetWidth,gap=12;return{vw:vp.clientWidth,cw,step:cw+gap}};
-const posOf=j=>{const g=geo();return g.vw/2-(j*g.step+g.cw/2)};
-const near=()=>{const g=geo(),tx=new DOMMatrix(getComputedStyle(trk).transform).m41;return Math.max(0,Math.min(cards.length-1,Math.round((g.vw/2-g.cw/2-tx)/g.step)))};
-const tick=()=>{const j=near();if(j!==cur){if(cards[cur])cards[cur].classList.remove('near');cur=j;cards[j].classList.add('near');try{if(busy)sfx('tap')}catch(x){}}if(busy)raf=requestAnimationFrame(tick)};
-const spin=()=>{if(busy||!IT.length)return;busy=true;const tk=++TK;cards.forEach(c=>c.classList.remove('win','fl','near'));cur=-1;
- const N=IT.length,r=Math.floor(Math.random()*N),s0=Math.floor(Math.random()*N);
- trk.style.transition='none';trk.style.transform='translateX('+posOf(s0+N)+'px)';void trk.offsetWidth;
- const tg=N*(L-2)+r,dur=4600+Math.random()*900;
- trk.style.transition='transform '+dur+'ms cubic-bezier(.08,.62,.1,1)';trk.style.transform='translateX('+posOf(tg)+'px)';
- cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
- setTimeout(()=>{if(tk!==TK)return;cancelAnimationFrame(raf);win=tg;cards.forEach(c=>c.classList.remove('near'));cards[tg].classList.add('win','fl');cur=tg;try{sfx('coin')}catch(x){}
-  setTimeout(()=>{if(tk!==TK)return;busy=false;IT[win%IT.length].go()},2000)},dur+60)};
-const open=()=>{if(vis('qp'))return;try{['pm','evs','cr','evd','evr','set','ms','ntf','lb'].forEach(i=>{if(vis(i))show(i,false)});if(vis('shop'))$$('sback').click();if(vis('gal')){try{closeGal(false)}catch(x){}}}catch(x){}
- show('ov',false);build();show('qp',true);busy=false;setTimeout(spin,350)};
-const stop=()=>{TK++;busy=false;cancelAnimationFrame(raf)};
-$$('qpback').onclick=()=>{stop();show('qp',false);try{ovMode('home')}catch(x){}show('ov',true);try{mark()}catch(x){}};
-/* orta yeşil buton */
-const qb=document.createElement('button');qb.id='qpb';qb.type='button';qb.setAttribute('aria-label','Hızlı oyun');
-qb.innerHTML='<span class="qc"><b>HIZLI<br>OYUN</b></span>';
-document.body.appendChild(qb);qb.onclick=open;
-[...$$('snv').children].forEach(b=>{const f=b.onclick;b.onclick=function(){if(vis('qp')){stop();show('qp',false);show('ov',true)}return f&&f.apply(this,arguments)}});
-/* referans çubuk şekli */
-const nb=document.createElement('div');nb.id='nvbg';document.body.appendChild(nb);let nk='';
-const lay=()=>{try{const nv=$$('snv');if(getComputedStyle(nv).display==='none')return;const n=nv.getBoundingClientRect(),a=nv.children[1].getBoundingClientRect(),b=nv.children[2].getBoundingClientRect(),ls=matchMedia('(orientation:landscape)').matches;
- const cx=ls?(a.left+a.right)/2:(a.right+b.left)/2,cy=ls?(a.bottom+b.top)/2:(a.top+a.bottom)/2;qb.style.left=cx+'px';qb.style.top=cy+'px';
- const key=[ls,n.left|0,n.top|0,n.width|0,n.height|0,cx|0,cy|0].join();if(key===nk)return;nk=key;
- const B=48,HW=96,AP=4;let w,h,fill,line,st;
- if(!ls){w=n.width;h=n.height+B;const x=cx-n.left,y=B,t='H'+(x-HW)+'C'+(x-HW+32)+' '+y+' '+(x-52)+' '+AP+' '+x+' '+AP+'S'+(x+HW-32)+' '+y+' '+(x+HW)+' '+y+'H'+w;line='M0 '+y+t;fill='M0 '+h+'V'+y+t+'V'+h+'Z';st='left:'+n.left+'px;top:'+(n.top-B)+'px;width:'+w+'px;height:'+h+'px'}
- else{w=n.width+B;h=n.height;const x=n.width,y=cy-n.top,ax=x+B-4,t='V'+(y-HW)+'C'+x+' '+(y-HW+32)+' '+ax+' '+(y-52)+' '+ax+' '+y+'S'+x+' '+(y+HW-32)+' '+x+' '+(y+HW)+'V'+h;line='M'+x+' 0'+t;fill='M0 0H'+x+t+'H0Z';st='left:'+n.left+'px;top:'+n.top+'px;width:'+w+'px;height:'+h+'px'}
- nb.style.cssText=st;
- nb.innerHTML='<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><defs><linearGradient id="nvf" x1="'+(ls?0:0)+'" y1="0" x2="'+(ls?1:0)+'" y2="'+(ls?0:1)+'"><stop offset="0" stop-color="'+(ls?'#10062e':'#2a1368')+'"/><stop offset="1" stop-color="'+(ls?'#24104f':'#10062e')+'"/></linearGradient><linearGradient id="nvs" x1="0" y1="0" x2="'+(ls?0:1)+'" y2="'+(ls?1:0)+'"><stop offset="0" stop-color="#9a55ff"/><stop offset=".5" stop-color="#c48cff"/><stop offset="1" stop-color="#9a55ff"/></linearGradient></defs><path d="'+fill+'" fill="url(#nvf)"/><path d="'+line+'" fill="none" stroke="#b06bff" stroke-opacity=".35" stroke-width="5"/><path d="'+line+'" fill="none" stroke="url(#nvs)" stroke-width="1.6"/></svg>';
- qb.classList.toggle('on',vis('qp'))}catch(x){}};
-setInterval(lay,300);addEventListener('resize',()=>{nk='';lay()});addEventListener('orientationchange',()=>setTimeout(()=>{nk='';lay()},250));lay();
-}catch(e){console.error('v998',e)}})();
-</script>
-<link rel="stylesheet" href="css/nx.css?b=25">
-<script>window.NX_V="?b=25"</script><script src="js/nx.js?b=25"></script><script src="js/nx-garaj.js?b=25"></script><script src="js/nx-secim.js?b=25"></script><script src="js/nx-arayuz.js?b=25"></script><script src="js/nx-harita.js?b=25"></script><script src="js/nx-altmod.js?b=25"></script><script src="js/nx-duello.js?b=25"></script>
+
+<link rel="stylesheet" href="css/nx.css?b=26">
+<script>window.NX_V="?b=26"</script><script src="js/nx.js?b=26"></script><script src="js/nx-garaj.js?b=26"></script><script src="js/nx-secim.js?b=26"></script><script src="js/nx-arayuz.js?b=26"></script><script src="js/nx-harita.js?b=26"></script><script src="js/nx-altmod.js?b=26"></script><script src="js/nx-duello.js?b=26"></script>
 </body></html>
