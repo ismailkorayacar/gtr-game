@@ -288,3 +288,8 @@ body.u2n #snv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-te
 .pmk .akg{height:70%;object-position:58% 60%}.pmk .akv{background:linear-gradient(180deg,rgba(4,2,10,0) 26%,rgba(13,8,25,.55) 46%,rgba(13,8,25,.94) 66%,#0d0819 72%)}
 @media (orientation:portrait){.pmk .akg{height:66%}.pmk .akv{background:linear-gradient(180deg,rgba(4,2,10,0) 24%,rgba(13,8,25,.5) 42%,rgba(13,8,25,.95) 62%,#0d0819 68%)}}
 #g3dt#g3dt .aky p{margin:0}
+
+/* ana mod kartı: alt mod ikonları */
+.aks div.aal{flex-direction:row;align-items:center;gap:6px}.aal i{width:30px;height:30px;box-sizing:border-box;display:grid;place-items:center;border-radius:9px;color:var(--a,#ff8ad8);background:rgba(13,8,25,.6);border:1.5px solid currentColor}.aal .aki{width:18px;height:18px}.ake:empty{display:none}
+#ov .ltt .aal{display:inline-flex;gap:7px;vertical-align:middle;height:14px}#ov .ltt .aal i{width:14px;height:14px;border:0;background:none;color:#ffe2a3}#ov .ltt .aal .aki{width:14px;height:14px}
+@media (orientation:portrait){.pmk .aks div.aal{gap:4px}.pmk .aal i{width:25px;height:25px;border-radius:7px}.pmk .aal .aki{width:15px;height:15px}.pmk .aks{gap:9px}}
