@@ -47,6 +47,13 @@
     const R = rng(77), N = SR * 2.2 | 0, ev = [], rp = t => t < .62 ? 230 + 40 * Math.sin(t * 38) : t < 1.0 ? 230 + (p.red * .42 - 230) * Math.pow((t - .62) / .38, .7) : p.idle * 1.15 + (p.red * .42 - p.idle * 1.15) * Math.exp(-(t - 1.0) * 3.4); let th = 0, k = 0, c = 0; for (let i = 0; i < N; i++) { const t = i / SR, r = rp(t); th += r * 6 / SR; if (th >= 720) { th -= 720; k = 0; c++; } while (k < p.f.length && th >= p.f[k]) { const on = t > .6; ev.push({ t, T: 120 / Math.max(r, 500), a: (on ? 1 : .16) * (1 + (R() - .5) * .3), b: p.b[k], l: on ? .75 - .5 * Math.min(1, Math.max(0, t - 1) * 2) : .1 }); k++; } }
     const o = norm(pipe(p, N, ev, 0, R, .55), .15), b1 = biq('bp', 900, 3), b2 = biq('bp', 2300, 5); let ph = 0; for (let i = 0; i < N; i++) { const t = i / SR; if (t < .68) { const f = 210 + 26 * Math.sin(t * 38); ph += TAU * f / SR; const e = Math.min(1, t * 40) * Math.min(1, (.68 - t) * 16), s = Math.sin(ph) + .6 * Math.sin(ph * 3.02) + .5 * Math.sin(ph * 7.1) + (R() - .5) * 1.4; o[i] += (b1(s) * .16 + b2(s) * .10) * e * (.75 + .25 * Math.sin(t * 38)); } o[i] *= Math.min(1, (N - i) / (SR * .45)); } return o;
   }
+  /* gazlama: rölantiden iki gaz, kesiciye yakın tepe, düşüş */
+  function rev(k) {
+    const N = SR * 2.1 | 0, sm = (a, b, t) => { t = Math.min(1, Math.max(0, (t - a) / (b - a))); return t * t * (3 - 2 * t); }, pr = t => .06 * (1 - sm(0, .1, t)) + .52 * sm(.05, .26, t) - .30 * sm(.30, .58, t) + .72 * sm(.60, .98, t) - .60 * sm(1.14, 1.95, t), ld = t => t < .05 ? .2 : t < .28 ? .95 : t < .60 ? .15 : t < 1.12 ? 1 : .12, son = o => { for (let i = 0; i < N; i++) o[i] *= Math.min(1, i / 300) * (1 - sm(1.25, 2.08, i / SR)); return o; };
+    if (k === 'ev') { const o = new Float32Array(N), R = rng(5), nb = biq('bp', 1400, .6); let p = 0; for (let i = 0; i < N; i++) { const t = i / SR, x = Math.max(.04, pr(t)); p += TAU * (70 + 330 * x) / SR; o[i] = (Math.sin(p) * .5 + Math.sin(p * 2.01) * .34 + Math.sin(p * 4) * .20 + Math.sin(p * 6.02) * .10) * (.25 + .75 * ld(t)) * (.4 + x) + nb(R() * 2 - 1) * .3 * x; } return son(norm(o, .13)); }
+    const p = P[k] || P.v8, R = rng(177), ev = []; let th = 0, j = 0, l = .2; for (let i = 0; i < N; i++) { const t = i / SR, r = p.idle + (p.red * .97 - p.idle) * Math.max(0, pr(t)); l += (ld(t) - l) * .0016; th += r * 6 / SR; if (th >= 720) { th -= 720; j = 0; } while (j < p.f.length && th >= p.f[j]) { ev.push({ t, T: 120 / r, a: 1 + (R() - .5) * (l > .5 ? .12 : .4), b: p.b[j], l: Math.max(.12, l) }); j++; } }
+    const o = norm(pipe(p, N, ev, 0, R, .85), .17); /* gaz kesilince egzoz patlamaları */ [.33, 1.20, 1.31, 1.47].forEach((t, i) => { const q = pop(p, 60 + i), a = t * SR | 0; for (let m = 0; m < q.length && a + m < N; m++) o[a + m] += q[m] * p.pop * (i ? .55 : .35); }); return son(o);
+  }
   /* nitro: solenoid darbesi, basınçlı gaz tıslaması, sıvı-gaz uğultusu, kapanışta tahliye */
   function nos() {
     const R = rng(909), clk = (o, i0, g) => { for (const [f, q, a] of [[1750, 190, 1], [3380, 260, .7], [620, 120, .9]]) for (let i = 0; i < SR * .05; i++) if (i0 + i < o.length) o[i0 + i] += Math.sin(TAU * f * i / SR) * Math.exp(-i / SR * q) * a * g; };
@@ -64,7 +71,7 @@
   /* k: motor tipi; put(ad, ham ses): parça parça teslim */
   function* build(k) { const N = nos(); yield ['nos_on', N.on]; yield ['nos_loop', N.loop]; yield ['nos_off', N.off]; if (k === 'ev') { const L = RPM(EV); for (let i = 0; i < 8; i++) for (const l of [0, 1]) yield ['e' + l + i, ev(L[i], l, 5 + i * 2 + l)]; return; } const p = P[k] || P.v8, L = RPM(p); for (let i = 7; i >= 0; i--) for (const l of [1, 0]) yield ['e' + l + i, layer(p, L[i], l ? 1 : .16, 100 + i * 2 + l)]; yield ['start', start(p)]; for (let i = 0; i < 3; i++) yield ['pop' + i, pop(p, 40 + i)]; if (p.tb) yield ['bov', bov()]; }
   const info = k => { const p = k === 'ev' ? EV : P[k] || P.v8; return { L: RPM(p), red: p.red, idle: p.idle, tb: p.tb || 0, pop: p.pop || 0, ev: k === 'ev' }; };
-  root.MOTOR = { SR, build, info };
-  if (typeof document === 'undefined' && typeof postMessage === 'function' && typeof module === 'undefined') root.onmessage = e => { for (const [n, a] of build(e.data)) root.postMessage([n, a], [a.buffer]); root.postMessage(0); };
+  root.MOTOR = { SR, build, info, rev };
+  if (typeof document === 'undefined' && typeof postMessage === 'function' && typeof module === 'undefined') root.onmessage = e => { if (e.data && e.data.rev) { const a = rev(e.data.rev); root.postMessage({ rev: e.data.rev, a }, [a.buffer]); return; } for (const [n, a] of build(e.data)) root.postMessage([n, a], [a.buffer]); root.postMessage(0); };
   if (typeof module !== 'undefined') module.exports = root.MOTOR;
 })(typeof self !== 'undefined' ? self : globalThis);
