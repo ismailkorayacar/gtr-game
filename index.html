@@ -75,7 +75,7 @@ window.addEventListener('unhandledrejection',function(e){box('Hata: '+(e.reason&
 <script src="assets/hero.v101.js?h=087b4a12"></script>
 <script src="assets/lobv.v98.js?h=e98c1178"></script>
 
-<script src="js/game.js?b=35"></script>
+<script src="js/game.js?b=36"></script>
 
 
 <script>/* ===== v4.84 yeni arayüz: üst bar, seviye (puan = 10.000/seviye), alt menü ===== */
@@ -267,6 +267,7 @@ const _ef=evFinish;evFinish=function(win){const e=EV;const h=heroFor();const r=_
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:"v1.35",n:["\"Seni geçti!\" haberi artık mod kartlarının görünümünde"]},
 {v:"v1.34",n:["Rekorlarda Düello sekmesi: rakiplerinle galibiyet ve mağlubiyetlerin", "Biri düelloda rekorunu geçerse haber alırsın ve tek dokunuşla cevap verirsin", "Düello bağlantısı artık kısa", "Off-Road ve 8 km Rekoru sıralamasında en iyi süre de görünür", "Düelloda rakibin adı aracının üstünde görünür", "Off-Road adı ekranlarda bir kez yazar"]},
 {v:"v1.33",n:["Lobi videosu yenilendi: Festival, Drift, Off-Road, Neon Tünel ve Ralli", "Ana mod kartlarında alt modlar ikonla gösteriliyor", "Alt mod kartları sadeleşti", "Rekor Denemesi’nde mesafe sınırsız görünüyor", "Mağazadaki vitrinden 360° ipucu kaldırıldı"]},
 {v:"v1.32",n:["Dikey ekranda Yola Dön düğmesi sağda, pedalların üstünde", "Dikey ekranda hasar, kalkan ve mıknatıs göstergeleri sol kenarın ortasında"]},
@@ -307,7 +308,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const vis=id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none'};
 /* canlı sürüm kontrolü: sunucudaki version.json daha yeniyse sayfa önbelleği atlanarak bir kez yenilenir */
 try{const pv=x=>(String(x).match(/\d+/g)||[]).map(Number),nw=(a,b)=>{for(let i=0;i<3;i++){const p=a[i]||0,q=b[i]||0;if(p!==q)return p>q}return false};
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>35))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>36))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
 /* önbellek temizliği: eski sürümlerden kalan küçük resim önbellekleri ve tarayıcı Cache Storage kayıtları silinir (kayıtlı ilerleme/ayarlara dokunulmaz) */
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/^th_tb/.test(k)&&!/^th_tb217_/.test(k))localStorage.removeItem(k)}}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(n=>caches.delete(n))).catch(()=>{})}catch(e){}
@@ -1231,6 +1232,6 @@ window.ssOpen=B.onclick;window.ssState=()=>SS;window.ssXp=xp;window.ssAdd=ssAdd;
 
 
 
-<link rel="stylesheet" href="css/nx.css?b=35">
-<script>window.NX_V="?b=35"</script><script src="js/nx.js?b=35"></script><script src="js/nx-garaj.js?b=35"></script><script src="js/nx-secim.js?b=35"></script><script src="js/nx-arayuz.js?b=35"></script><script src="js/nx-harita.js?b=35"></script><script src="js/nx-altmod.js?b=35"></script><script src="js/nx-duello.js?b=35"></script><script src="js/nx-ses.js?b=35"></script><script src="js/nx-magaza.js?b=35"></script>
+<link rel="stylesheet" href="css/nx.css?b=36">
+<script>window.NX_V="?b=36"</script><script src="js/nx.js?b=36"></script><script src="js/nx-garaj.js?b=36"></script><script src="js/nx-secim.js?b=36"></script><script src="js/nx-arayuz.js?b=36"></script><script src="js/nx-harita.js?b=36"></script><script src="js/nx-altmod.js?b=36"></script><script src="js/nx-duello.js?b=36"></script><script src="js/nx-ses.js?b=36"></script><script src="js/nx-magaza.js?b=36"></script>
 </body></html>
