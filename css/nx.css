@@ -204,9 +204,18 @@ body.nxr #res#res #rsub{align-self:flex-start!important;width:auto!important;tex
  #lbt .lt.dly{grid-column:2!important;grid-row:2!important}
 }
 @media (orientation:portrait){
- #lbt{grid-template-columns:1fr 1fr!important}
- #lbt .lt.ev2{grid-column:2!important;grid-row:1!important}
- #lbt .lt.dly{grid-column:1/-1!important}
+ /* 2x2: sezon, günlük görevler / iki etkinlik */
+ #lbt{grid-template-columns:1fr 1fr!important;grid-template-rows:1fr 1fr!important;height:min(36.2vh,272px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 82px)!important}
+ #lbt #ssb{position:relative;display:block;grid-column:1;grid-row:1;width:auto;height:auto;min-width:0;min-height:0}
+ #lbt #ssb .sn{right:70px;font-size:16px}#lbt #ssb .rg{width:56px;height:56px;margin-top:-28px;font-size:15px}
+ #lbt .lt.dly{grid-column:2!important;grid-row:1!important;border:1.5px solid rgba(150,170,255,.55)!important;background:#150a3c!important;box-shadow:0 0 0 1px rgba(8,4,30,.6),0 6px 16px rgba(0,0,0,.45)!important;transform:skewX(-3deg)!important;overflow:hidden!important}
+ #lbt .lt.dly:active{transform:skewX(-3deg) scale(.97)!important}
+ #lbt .lt.dly>*{transform:skewX(3deg)!important}#lbt .lt.dly .lti{display:block!important}#lbt .lt.dly::after{display:block!important}#lbt .lt.dly .dls{display:none!important}
+ #lbt .lt.dly b{display:block!important;top:auto!important;bottom:9px!important;left:11px!important;right:50px!important;font-size:16px!important;line-height:1.05!important}
+ #lbt .lt.dly s{display:block!important;right:6px;bottom:6px;width:44px;height:44px}
+ #lbt .lt.dly .ltd{left:auto;right:8px;top:8px}
+ #lbt .lt.ev{grid-column:1!important;grid-row:2!important}
+ #lbt .lt.ev2{grid-column:2!important;grid-row:2!important}
  #lbt .lt.ev b{font-size:16px}
 }
 .evdr{display:flex;align-items:center;gap:10px;font:900 15px/1 system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}.evdr em{font:italic 900 14px/1 system-ui;min-width:30px;padding:5px 8px;text-align:center;border-radius:8px;background:rgba(255,255,255,.14);color:#fff}.evdr em.b1{background:linear-gradient(180deg,#ffe066,#ffb300);color:#3a2200}
