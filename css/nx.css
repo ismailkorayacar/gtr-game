@@ -316,3 +316,5 @@ body.u2n #snv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-te
 #dlh .aka{position:relative;left:auto;right:auto;bottom:auto;padding:22px 40px 18px 34px;gap:9px}
 #dlh .ak .ake em{display:block}#dlh .aka h3{font-size:30px;max-width:100%;overflow-wrap:anywhere}#dlh .dlp{margin:0;font:600 13px/1.35 system-ui;color:#e6dcf7;text-shadow:0 1px 4px rgba(0,0,0,.9)}#dlh .aks{gap:26px;margin:5px 0}#dlh .aks b{font-size:19px;height:22px}#dlh .aks div:nth-child(3) b{color:#ff9c9c}#dlh .akb .akn{max-width:none}
 @media (orientation:portrait){#dlh .ak{flex:0 1 400px}#dlh .aka{padding:22px 20px 32px}#dlh .aks{gap:22px}}
+
+#cus[data-pg=s] .cur{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important;scrollbar-width:none}#cus[data-pg=s] .cur::-webkit-scrollbar{display:none}#cus[data-pg=s] .cur>*{flex:none}.wcd .spi{width:62px;height:46px;display:block;margin:4px auto}.wcd .spk{width:46px;height:46px;border-radius:50%;margin:4px auto;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.4)}

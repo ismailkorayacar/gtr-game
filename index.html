@@ -75,7 +75,7 @@ window.addEventListener('unhandledrejection',function(e){box('Hata: '+(e.reason&
 <script src="assets/hero.v101.js?h=087b4a12"></script>
 <script src="assets/lobv.v98.js?h=e98c1178"></script>
 
-<script src="js/game.js?b=45"></script>
+<script src="js/game.js?b=46"></script>
 
 
 <script>/* ===== v4.84 yeni arayüz: üst bar, seviye (puan = 10.000/seviye), alt menü ===== */
@@ -267,6 +267,7 @@ const _ef=evFinish;evFinish=function(win){const e=EV;const h=heroFor();const r=_
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:"v1.45",n:["Garajda spoiler: dudak, bagaj kanadı ve yarış kanadı; orijinal spoiler çıkarılabilir", "Spoiler kaplaması: araç rengi, karbon fiber, piyano siyahı, gümüş ayna"]},
 {v:"v1.44",n:["Garajda far rengi: farlar ve yola vuran ışık seçtiğin renkte", "Garajda cam rengi: ön, yan ve arka camlar tek seçimle boyanır"]},
 {v:"v1.43",n:["Yeni araç: Octanus HB, cam tavanlı ve piyano siyahı tamponlu hatchback", "Garajda boya ve jant rengi seçerken sprey, neon seçerken neon yanma sesi", "Jant değişim sesi daha kısa ve yumuşak"]},
 {v:"v1.42",n:["Yeni araç: Poseynan Sagurya, kaktüsten esinlenen dört kapılı crossback"]},
@@ -317,7 +318,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const vis=id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none'};
 /* canlı sürüm kontrolü: sunucudaki version.json daha yeniyse sayfa önbelleği atlanarak bir kez yenilenir */
 try{const pv=x=>(String(x).match(/\d+/g)||[]).map(Number),nw=(a,b)=>{for(let i=0;i<3;i++){const p=a[i]||0,q=b[i]||0;if(p!==q)return p>q}return false};
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>45))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>46))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
 /* önbellek temizliği: eski sürümlerden kalan küçük resim önbellekleri ve tarayıcı Cache Storage kayıtları silinir (kayıtlı ilerleme/ayarlara dokunulmaz) */
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/^th_tb/.test(k)&&!/^th_tb217_/.test(k))localStorage.removeItem(k)}}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(n=>caches.delete(n))).catch(()=>{})}catch(e){}
@@ -1237,6 +1238,6 @@ window.ssOpen=B.onclick;window.ssState=()=>SS;window.ssXp=xp;window.ssAdd=ssAdd;
 
 
 
-<link rel="stylesheet" href="css/nx.css?b=45">
-<script>window.NX_V="?b=45"</script><script src="js/nx.js?b=45"></script><script src="js/nx-garaj.js?b=45"></script><script src="js/nx-secim.js?b=45"></script><script src="js/nx-arayuz.js?b=45"></script><script src="js/nx-harita.js?b=45"></script><script src="js/nx-altmod.js?b=45"></script><script src="js/nx-duello.js?b=45"></script><script src="js/nx-ses.js?b=45"></script><script src="js/nx-magaza.js?b=45"></script>
+<link rel="stylesheet" href="css/nx.css?b=46">
+<script>window.NX_V="?b=46"</script><script src="js/nx.js?b=46"></script><script src="js/nx-garaj.js?b=46"></script><script src="js/nx-secim.js?b=46"></script><script src="js/nx-arayuz.js?b=46"></script><script src="js/nx-harita.js?b=46"></script><script src="js/nx-altmod.js?b=46"></script><script src="js/nx-duello.js?b=46"></script><script src="js/nx-ses.js?b=46"></script><script src="js/nx-magaza.js?b=46"></script>
 </body></html>
