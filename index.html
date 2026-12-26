@@ -56,26 +56,34 @@
 <div id="galsp"></div><div id="galp"><div id="galt"></div><div class="galc"><button id="galcu" type="button"><b>ARACI GELİŞTİR</b></button><button id="galsel" class="btn p">SEÇ</button></div><div id="cols" style="display:none"></div></div><div id="cus"><div class="cuh"><b id="cutt">ARACI GELİŞTİR</b><div id="cusm"></div><button id="cupl" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 1.9-.9 1.9-1.8 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4.5 4.5 0 0 0 4.5-4.5C21.5 6.3 17.2 3 12 3z"/><circle cx="7.6" cy="11.2" r="1.15" fill="currentColor"/><circle cx="10.2" cy="7.4" r="1.15" fill="currentColor"/><circle cx="14.6" cy="7.4" r="1.15" fill="currentColor"/></svg></button></div><div id="cuc"></div><div class="cuf"><button id="cuno" class="btn fb pu">İPTAL</button><button id="cuok" class="btn p fb">ONAYLA</button></div><div class="cufb"><button id="cugb" class="btn fb pu" style="display:none">GERİ</button><button id="cubk" class="btn fb pu">GERİ</button></div></div></div>
 <div id="bfd"></div><div id="rotp"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="6" width="24" height="44" rx="5"/><path d="M30 44h4"/><path d="M10 58a26 26 0 0 0 44 0"/><path d="M54 52v6h-6"/></svg><div>Yatay oyun için telefonunu yan çevir</div><button id="rotv" type="button">Dikey moda dön</button></div>
 <script>(function(){function box(t){var b=document.getElementById('errbox');if(!b){b=document.createElement('pre');b.id='errbox';b.style.cssText='position:fixed;z-index:99999;left:8px;right:8px;bottom:8px;max-height:50%;overflow:auto;background:#400;color:#fff;font:12px/1.3 monospace;padding:8px;margin:0;white-space:pre-wrap;border-radius:8px';(document.body||document.documentElement).appendChild(b)}b.textContent+=t+"\n";b.onclick=function(){b.remove()};clearTimeout(box.t);box.t=setTimeout(function(){b.remove()},8000)}
-window.addEventListener('error',function(e){if(e.target&&e.target!==window&&(e.target.src||e.target.href)){box('Yuklenemedi: '+(e.target.src||e.target.href))}else{box('Hata: '+e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')}},true);
+window.addEventListener('error',function(e){if(window.YK)return;if(e.target&&e.target.dataset&&e.target.dataset.y){e.target.dataset.f=1;return}if(e.target&&e.target!==window&&(e.target.src||e.target.href)){box('Yuklenemedi: '+(e.target.src||e.target.href))}else{box('Hata: '+e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')}},true);
 
-window.addEventListener('unhandledrejection',function(e){box('Hata: '+(e.reason&&e.reason.message||e.reason))})})()</script>
-<script src="lib/three.r159.min.js"></script>
+window.addEventListener('unhandledrejection',function(e){if(window.YK)return;box('Hata: '+(e.reason&&e.reason.message||e.reason))})})()</script>
+<script>/* yükleme koparsa yeniden dene */
+window.YD=function(){var s=document.currentScript.previousElementSibling;if(!s||!s.dataset.f||window.YK)return;var n=+s.dataset.y,u=s.getAttribute('src').replace(/[?&]r=\d+$/,'');
+if(n<3){document.write('<script data-y="'+(n+1)+'" src="'+u+(n>1?(u.indexOf('?')<0?'?':'&')+'r='+n:'')+'"><\/script><script>YD()<\/script>');return}
+window.YK=1;var k=0;try{k=+sessionStorage.ykn||0;sessionStorage.ykn=k+1}catch(e){k=9}
+var d=document.createElement('div');d.id='ykp';d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#3a1f78,#0b0620 70%);color:#fff;font-family:system-ui,sans-serif';
+d.innerHTML='<div style="font:italic 900 24px/1.15 system-ui,sans-serif">BAĞLANTI KOPTU</div><div style="font-size:15px;line-height:1.45;max-width:300px;color:#dccbff">Oyun dosyaları tam inemedi. İnternetini kontrol edip tekrar dene.</div><button style="margin-top:6px;border:0;border-radius:12px;padding:15px 34px;color:#fff;font:italic 900 17px/1 system-ui,sans-serif;background:linear-gradient(90deg,#7a3cff,#ff5fa2 60%,#ff9a3c)">TEKRAR DENE</button>';
+document.documentElement.appendChild(d);function g(){location.reload()}d.querySelector('button').onclick=g;addEventListener('online',g);if(k<2)setTimeout(g,4000);try{window.stop()}catch(e){}};
+addEventListener('load',function(){if(!window.YK)try{sessionStorage.removeItem('ykn')}catch(e){}});</script>
+<script data-y="1" src="lib/three.r159.min.js"></script><script>YD()</script>
 <script>if(!window.THREE)document.title='three.js yuklenemedi'</script>
 <script>window.A={};</script>
-<script src="assets/road.v98.js?h=eef0d10e"></script>
-<script src="assets/b2.v98.js?h=b5daab87"></script>
+<script data-y="1" src="assets/road.v98.js?h=eef0d10e"></script><script>YD()</script>
+<script data-y="1" src="assets/b2.v98.js?h=b5daab87"></script><script>YD()</script>
 
-<script src="assets/n.v99.js?h=8650e8a8"></script>
-<script src="assets/rg.v98.js?h=0b558bd1"></script>
+<script data-y="1" src="assets/n.v99.js?h=8650e8a8"></script><script>YD()</script>
+<script data-y="1" src="assets/rg.v98.js?h=0b558bd1"></script><script>YD()</script>
 
-<script src="assets/wh.v99.js?h=4141f189"></script>
+<script data-y="1" src="assets/wh.v99.js?h=4141f189"></script><script>YD()</script>
 
-<script src="assets/n2.v98.js?h=0fb4ee71"></script>
+<script data-y="1" src="assets/n2.v98.js?h=0fb4ee71"></script><script>YD()</script>
 
-<script src="assets/hero.v101.js?h=087b4a12"></script>
-<script src="assets/lobv.v98.js?h=e98c1178"></script>
+<script data-y="1" src="assets/hero.v101.js?h=087b4a12"></script><script>YD()</script>
+<script data-y="1" src="assets/lobv.v98.js?h=e98c1178"></script><script>YD()</script>
 
-<script src="js/game.js?b=48"></script>
+<script data-y="1" src="js/game.js?b=49"></script><script>YD()</script>
 
 
 <script>/* ===== v4.84 yeni arayüz: üst bar, seviye (puan = 10.000/seviye), alt menü ===== */
@@ -267,6 +275,7 @@ const _ef=evFinish;evFinish=function(win){const e=EV;const h=heroFor();const r=_
 <script>/* ===== v8.2 bildirimler ===== */
 (function(){try{
 const HIST=[
+{v:"v1.48",n:["Bağlantı koptuğunda oyun dosyaları yeniden indirilir"]},
 {v:"v1.47",n:["Nergiza Turbo 13'ün varsayılan rengi yıldız mavisi"]},
 {v:"v1.46",n:["Yeni araç: Nergiza Turbo 13, nergis motifli iki renkli küçük hatchback"]},
 {v:"v1.45",n:["Garajda spoiler: dudak, bagaj kanadı ve yarış kanadı; orijinal spoiler çıkarılabilir", "Spoiler kaplaması: araç rengi, karbon fiber, piyano siyahı, gümüş ayna"]},
@@ -320,7 +329,7 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorag
 const vis=id=>{const e=document.getElementById(id);return !!e&&getComputedStyle(e).display!=='none'};
 /* canlı sürüm kontrolü: sunucudaki version.json daha yeniyse sayfa önbelleği atlanarak bir kez yenilenir */
 try{const pv=x=>(String(x).match(/\d+/g)||[]).map(Number),nw=(a,b)=>{for(let i=0;i<3;i++){const p=a[i]||0,q=b[i]||0;if(p!==q)return p>q}return false};
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>48))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.v||!((j.b||0)>49))return;let tried=null;try{tried=sessionStorage.getItem('th_rl')}catch(e){}if(tried===j.v)return;try{sessionStorage.setItem('th_rl',j.v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(j.v))}).catch(()=>{})}catch(e){}
 /* önbellek temizliği: eski sürümlerden kalan küçük resim önbellekleri ve tarayıcı Cache Storage kayıtları silinir (kayıtlı ilerleme/ayarlara dokunulmaz) */
 try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/^th_tb/.test(k)&&!/^th_tb217_/.test(k))localStorage.removeItem(k)}}catch(e){}
 try{if(window.caches&&caches.keys)caches.keys().then(ks=>ks.forEach(n=>caches.delete(n))).catch(()=>{})}catch(e){}
@@ -1240,6 +1249,6 @@ window.ssOpen=B.onclick;window.ssState=()=>SS;window.ssXp=xp;window.ssAdd=ssAdd;
 
 
 
-<link rel="stylesheet" href="css/nx.css?b=48">
-<script>window.NX_V="?b=48"</script><script src="js/nx.js?b=48"></script><script src="js/nx-garaj.js?b=48"></script><script src="js/nx-secim.js?b=48"></script><script src="js/nx-arayuz.js?b=48"></script><script src="js/nx-harita.js?b=48"></script><script src="js/nx-altmod.js?b=48"></script><script src="js/nx-duello.js?b=48"></script><script src="js/nx-ses.js?b=48"></script><script src="js/nx-magaza.js?b=48"></script>
+<link rel="stylesheet" href="css/nx.css?b=49">
+<script>window.NX_V="?b=49"</script><script data-y="1" src="js/nx.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-garaj.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-secim.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-arayuz.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-harita.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-altmod.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-duello.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-ses.js?b=49"></script><script>YD()</script><script data-y="1" src="js/nx-magaza.js?b=49"></script><script>YD()</script>
 </body></html>
