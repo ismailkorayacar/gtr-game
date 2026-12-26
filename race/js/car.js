@@ -1,3 +1,9 @@
+/* alt neon: marşpiyel altında tekerlek arasında birer, tamponların altında birer ışık çubuğu. Yere düşen ışık çubuğun boyundan hesaplanır; bu yüzden dipte parlak, dışarı doğru yumuşak söner, tekerlek önleri karanlık kalır */
+const NEON_GL = `
+float nCub(float p,float a,float b,float h){float D=sqrt(h*h+p*p),q=D*D;return h*h*h/(q*2.)*((b/(q+b*b)+atan(b/D)/D)-(a/(q+a*a)+atan(a/D)/D))*1.273;}
+float nIki(float p,float a,float b){return nCub(p,a,b,.17)+.40*nCub(p,a,b,.48);}
+vec3 neonIs(vec2 p,vec2 b,vec2 z,vec3 c){float x=abs(p.x),t=b.x*.60;float k=nIki(x-b.x*.93,z.x-p.y,z.y-p.y)+.85*(nIki(p.y-b.y*.90,-t-p.x,t-p.x)+nIki(p.y+b.y*.90,-t-p.x,t-p.x));k=1.-exp(-k*1.15);return c*k*(.62+.34*k)+vec3(.020*k*k);}
+`, neonZ = W => { let a = 9, b = -9; for (const w of W) { const z = w.position.z; if (z < 0) a = Math.min(a, z); else b = Math.max(b, z); } const r = (CAR.WR || .33) + .02; return a < 0 && b > 0 ? [a + r, b - r] : [-1, 1]; };
 /* Araç yükleyici: cars/*.js içindeki model verisini yeni motorun boya, cam, far ve stop malzemeleriyle kurar */
 'use strict';
 const CAR = { WR: .38, AX: 1.22, TW: .805, HW: .95, HL: 2.2 };
@@ -72,7 +78,7 @@ function buildCar(D, cu) {
     const top = (x, y, R) => { const s = [0, 0, 0]; for (const t of T) { if (Math.hypot(t[0] - x, t[1] - y) > R) continue; s[0] += t[0] * t[3]; s[1] += t[1] * t[3]; s[2] += t[3]; } return s; }; let B = null, st = Math.max(1, T.length / 140 | 0); for (let i = 0; i < T.length; i += st) { const s = top(T[i][0], T[i][1], .13); if (!B || s[2] > B[2]) B = s; } const x = B[0] / B[2], y = B[1] / B[2]; let q = null, d = 9; for (const t of T) { const e = Math.hypot(t[0] - x, t[1] - y); if (e < d) { d = e; q = t; } } let z = q[2]; for (const t of T) if (Math.hypot(t[0] - q[0], t[1] - q[1]) < .04) z = Math.max(z * sg, t[2] * sg) * sg; return d < .03 ? [x, y, z] : [q[0], q[1], z]; }; CAR.HS = yuz(hv, CAR.HP, 1); CAR.TS = yuz(tv, CAR.TP, -1); if (D.hs) CAR.HS = D.hs;
   const all = L => ({ set emissiveIntensity(v) { for (const m of L) m.emissiveIntensity = m.emissiveMap ? v * .5 : v; } }), env = L => ({ set envMapIntensity(v) { for (const m of L) m.envMapIntensity = v; } });
   const res = carFx({ car, body, W, paint: env(M.paint), glass: M.glass || {}, tail: all(M.tail), head: all(M.head) });
-  if (cu.neon) { const n = new THREE.Mesh(new THREE.PlaneGeometry(CAR.HW * 3.6, CAR.HL * 2.9).rotateX(-Math.PI / 2).translate(0, .06, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: C3(...cu.neon) } }, vertexShader: 'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;varying vec2 u;void main(){float r=length(u);float a=smoothstep(1.,.35,r);gl_FragColor=vec4(c*a*a*1.6,1.);}' })); n.renderOrder = 3; car.add(n); }
+  if (cu.neon) { const w = CAR.HW + 1.5, l = CAR.HL + 1.4, n = new THREE.Mesh(new THREE.PlaneGeometry(w * 2, l * 2).rotateX(-Math.PI / 2).translate(0, .04, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, uniforms: { c: { value: C3(...cu.neon) }, b: { value: new THREE.Vector2(CAR.HW, CAR.HL) }, z: { value: new THREE.Vector2(...neonZ(W)) } }, vertexShader: 'varying vec2 u,e;void main(){u=position.xz;e=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;uniform vec2 b,z;varying vec2 u,e;' + NEON_GL + 'void main(){vec2 k=smoothstep(1.,.6,abs(e));gl_FragColor=vec4(neonIs(u,b,z,c)*k.x*k.y,1.);}' })); n.renderOrder = 3; car.add(n); }
   return res;
 }
 /* iki araçta ortak: far ve stop halesi, nitro alevi */

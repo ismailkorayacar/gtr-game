@@ -26,6 +26,7 @@
   const _tm = toMenu; toMenu = function () { if (galOn) { if (cuOn) cuAbort(); galOn = false; galEv = null; galCr = false; gList = []; show('gal', false); } shut(); return _tm.apply(this, arguments); };
   /* geliştirme: hangi parça değiştiyse onun animasyonu oynar */
   let last = null; const snap = () => Object.assign({}, cuGet(nm())); const _co = cuOpen; cuOpen = function () { const r = _co.apply(this, arguments); last = snap(); mode(); ins(); return r; };
+  $('galcu').onclick = () => cuOpen(); /* düğme eski işlevi tutuyordu: ilk seçim gösterilmiyordu */
   const _cr = cuRender; cuRender = function () { const r = _cr.apply(this, arguments); mode(); return r; };
   const _ch = cuHide; cuHide = function () { const r = _ch.apply(this, arguments); mode(); return r; };
   async function part(a, b) { const p = a.w !== b.w || a.wc !== b.wc ? 'w' : a.c !== b.c || a.f !== b.f ? 'p' : (a.n | 0) !== (b.n | 0) ? 'n' : ''; if (!p) return; const s = ++seq, n = nm(), car = await NX_MODEL(n); if (s === seq && on && ready) send({ t: 'part', part: p, car, cu: look(n), wcfg: A.wh && A.wh.c[n] || null }); }
